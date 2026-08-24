@@ -12,6 +12,7 @@
 <meta property="og:description" content="Cloning CAR constructs, engineering nanobodies, and predicting toxicity from structure alone." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#06070E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M10 2c0 7 12 7 12 14s-12 7-12 14' stroke='%2335D6A4' stroke-width='2.6'/%3E%3Cpath d='M22 2c0 7-12 7-12 14s12 7 12 14' stroke='%236C7BFF' stroke-width='2.6'/%3E%3Cpath d='M11.6 8h8.8M10 16h12M11.6 24h8.8' stroke='%23FF5FA2' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -373,6 +374,81 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
   .rv{opacity:1;transform:none}
   .hero h1 .ln>span{transform:none}
 }
+
+/* ══════════════════════════════════════════════════
+   DNA LAYER — helix, plasmid, section rules, 3D tilt
+   ══════════════════════════════════════════════════ */
+
+/* hero double helix sits between the particle field and the copy */
+#helix{
+  position:absolute;top:0;right:0;height:100%;width:56%;z-index:1;
+  cursor:grab;touch-action:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%),
+                     linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(90deg,transparent,#000 32%),
+                     linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);
+          mask-composite:intersect;
+}
+#helix.drag{cursor:grabbing}
+/* let drags reach the helix through the hero's transparent column.
+   The copy blocks are full-width boxes, so they also have to be
+   reined in or they intercept the pointer over the helix. */
+.hero .wrap{pointer-events:none}
+.hero .wrap .tag,.hero .wrap h1,.hero .wrap .roles,.hero .wrap .rot,
+.hero .wrap .cta,.hero .wrap .readout{pointer-events:auto}
+@media(min-width:1025px){
+  .hero h1,.hero .roles,.hero .rot{max-width:min(660px,100%)}
+  .hero .cta{width:-moz-fit-content;width:fit-content}
+}
+@media(max-width:1024px){
+  /* drop it to the lower right so it never crosses the headline */
+  #helix{
+    width:72%;height:76%;top:auto;bottom:0;opacity:.46;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 56%),
+                       linear-gradient(180deg,transparent,#000 24%,#000 88%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 56%),
+                       linear-gradient(180deg,transparent,#000 24%,#000 88%,transparent);
+  }
+  .hero .wrap{pointer-events:auto}
+}
+@media(max-width:640px){#helix{width:80%;height:62%;opacity:.38}}
+
+body.nosel{-webkit-user-select:none;user-select:none}
+
+/* draggable molecular canvases */
+.viz canvas.grab{cursor:grab}
+.viz canvas.grab.drag{cursor:grabbing}
+.vizcol{display:grid;gap:12px;align-content:start}
+
+/* ── section rule: a helix seen side-on ──────────── */
+.dnarule{
+  max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);
+  position:relative;z-index:2;pointer-events:none;opacity:.72;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+}
+.dnarule svg{display:block;width:100%;height:52px;overflow:visible}
+.dnarule .hx{animation:hxroll 9s linear infinite}
+@keyframes hxroll{to{transform:translateX(calc(var(--per) * -1))}}
+.dnarule .s1,.dnarule .s2{fill:none;stroke-width:1.5;stroke-linecap:round}
+.dnarule .s1{stroke:var(--fitc);opacity:.85}
+.dnarule .s2{stroke:var(--dapi);opacity:.85}
+.dnarule .rg{stroke-width:1.4;stroke-linecap:round}
+.dnarule .rg.b0{stroke:var(--fitc)}
+.dnarule .rg.b1{stroke:var(--dapi)}
+.dnarule .rg.b2{stroke:var(--cy3)}
+.dnarule .rg.b3{stroke:var(--wire)}
+@media(max-width:760px){.dnarule svg{height:38px}}
+
+/* ── pointer-driven 3D tilt ──────────────────────── */
+[data-tilt3d]{transform-style:preserve-3d;will-change:transform}
+[data-tilt3d].tilting{transition:transform .1s linear,border-color .5s var(--e),box-shadow .5s var(--e)}
+
+@media (prefers-reduced-motion:reduce){
+  .dnarule .hx{animation:none}
+  [data-tilt3d]{transform:none !important}
+}
 </style>
 </head>
 <body>
@@ -409,6 +485,7 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
 
 <header class="hero" id="home">
   <canvas id="field" aria-hidden="true"></canvas>
+  <canvas id="helix" aria-label="Interactive 3D DNA double helix" role="img"></canvas>
   <div class="wrap">
     <span class="tag"><i></i> Manipal · B.Tech Biotechnology · Class of 2027</span>
     <h1><span class="ln"><span>Aarav</span></span><span class="ln"><span class="chan">Shah</span></span></h1>
@@ -452,10 +529,10 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
         </div>
       </div>
       <div class="cardset rv">
-        <div class="mini"><span class="k">Degree</span><span class="v">B.Tech Biotechnology Engineering</span><span class="s">Minor in Pharmaceutical Biotechnology</span></div>
-        <div class="mini"><span class="k">Institute</span><span class="v">Manipal Institute of Technology</span><span class="s">Manipal Academy of Higher Education · 2023–2027</span></div>
-        <div class="mini"><span class="k">Standing</span><span class="v">CGPA 8.94 / 10</span><span class="s">Achievers Scholarship — top 5 of the top decile</span></div>
-        <div class="mini"><span class="k">Languages</span>
+        <div class="mini" data-tilt3d><span class="k">Degree</span><span class="v">B.Tech Biotechnology Engineering</span><span class="s">Minor in Pharmaceutical Biotechnology</span></div>
+        <div class="mini" data-tilt3d><span class="k">Institute</span><span class="v">Manipal Institute of Technology</span><span class="s">Manipal Academy of Higher Education · 2023–2027</span></div>
+        <div class="mini" data-tilt3d><span class="k">Standing</span><span class="v">CGPA 8.94 / 10</span><span class="s">Achievers Scholarship — top 5 of the top decile</span></div>
+        <div class="mini" data-tilt3d><span class="k">Languages</span>
           <div class="lang"><span>English — fluent</span><span>Hindi — fluent</span><span>Gujarati — native</span><span>Marathi — conversational</span><span>Japanese — JLPT N4</span></div>
         </div>
       </div>
@@ -530,7 +607,10 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
                 <div><dt>Assembly</dt><dd>One-step</dd></div>
             </dl>
             </div>
-            <span class="viz tall"><canvas data-viz="gel"></canvas><span class="cap">Diagnostic digest · 1% agarose</span></span>
+            <div class="vizcol">
+              <span class="viz" style="min-height:252px"><canvas data-viz="plasmid"></canvas><span class="cap">Drag to rotate · construct map, schematic</span></span>
+              <span class="viz tall"><canvas data-viz="gel"></canvas><span class="cap">Diagnostic digest · 1% agarose</span></span>
+            </div>
           </div>
         </div></i></div>
       </article>
@@ -643,7 +723,10 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
               <div class="bar alt"><span class="lb"><b>TRS</b><span>−4.3 kcal/mol</span></span><span class="tr"><span class="fl" data-w="75"></span></span></div>
             </div>
           </div>
-          <span class="viz"><canvas data-viz="nanobody"></canvas><span class="cap">Drag to rotate · 2OG-Fe(II)-Oxy fold</span></span>
+          <div class="vizcol">
+            <span class="viz"><canvas data-viz="nanobody"></canvas><span class="cap">Drag to rotate · 2OG-Fe(II)-Oxy fold</span></span>
+            <span class="viz" style="min-height:250px"><canvas data-viz="helix"></canvas><span class="cap">Drag to rotate · dsDNA substrate, base flipped out</span></span>
+          </div>
         </div></div></i></div>
       </article>
 
@@ -707,7 +790,7 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
       <h2 class="t">Building the room, not just the result.</h2>
     </div>
     <div class="cols">
-      <div class="dash rv">
+      <div class="dash rv" data-tilt3d>
         <h3>Head of Biotechnology</h3>
         <p class="org">PRISM Student Club · Manipal Institute of Technology</p>
         <span class="when">2025 – Present</span>
@@ -723,7 +806,7 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
           <li>Mentored junior students on shaping early-stage research ideas into structured biotech–AI projects.</li>
         </ul>
       </div>
-      <div class="dash rv">
+      <div class="dash rv" data-tilt3d>
         <h3>Campus Partner</h3>
         <p class="org">Perplexity AI · Comet AI Browser</p>
         <span class="when">Aug – Dec 2025</span>
@@ -750,17 +833,17 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
       <h2 class="t">Selected recognition.</h2>
     </div>
     <div class="awards">
-      <div class="aw rv" data-tilt>
+      <div class="aw rv" data-tilt data-tilt3d>
         <span class="n">AIR <span class="ct" data-to="1312">0</span></span>
         <span class="l">GATE 2026 · Biotechnology</span>
         <p><span class="ct" data-to="93.9" data-dec="1">0</span>th percentile in the national postgraduate entrance exam run by the IITs and IISc. Qualifies for direct MS/M.Tech admission consideration.</p>
       </div>
-      <div class="aw rv" data-tilt>
+      <div class="aw rv" data-tilt data-tilt3d>
         <span class="n">Top <span class="ct" data-to="5">0</span></span>
         <span class="l">Achievers Scholarship · MAHE</span>
         <p>Awarded on academic merit to the top five students within the top 10% of the batch, 2024–25.</p>
       </div>
-      <div class="aw rv" data-tilt>
+      <div class="aw rv" data-tilt data-tilt3d>
         <span class="n">1 of <span class="ct" data-to="200">0</span></span>
         <span class="l">Govt. of Karnataka · Bio-Incubator</span>
         <p>Pre-incubation support granted for the bio-based sustainable cooling concept, selected from 200 hackathon entries.</p>
@@ -779,10 +862,10 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
     </div>
     <div class="railo rv">
       <div class="rails" id="rail">
-        <article class="cert"><span class="is">Johns Hopkins University · Coursera</span><h3>Cancer Biology Specialization</h3><p>Tumour initiation, progression and the molecular basis of malignancy.</p><span class="cid">May 2026 · Q2H9PT9B45UI</span></article>
-        <article class="cert"><span class="is">University of Manchester · Coursera</span><h3>Industrial Biotechnology</h3><p>Bioprocessing and the translation of biology into manufacturable product.</p><span class="cid">May 2026 · 35X9JE1O67E1</span></article>
-        <article class="cert"><span class="is">IBM · Coursera</span><h3>Machine Learning Introduction for Everyone</h3><p>Core supervised and unsupervised methods and how models are evaluated.</p><span class="cid">May 2026 · KMSNKJOZDBGJ</span></article>
-        <article class="cert"><span class="is">Google</span><h3>AI Fundamentals</h3><p>Foundational AI concepts and responsible application of modern models.</p><span class="cid">May 2026 · A5YELIWCFBRA</span></article>
+        <article class="cert" data-tilt3d><span class="is">Johns Hopkins University · Coursera</span><h3>Cancer Biology Specialization</h3><p>Tumour initiation, progression and the molecular basis of malignancy.</p><span class="cid">May 2026 · Q2H9PT9B45UI</span></article>
+        <article class="cert" data-tilt3d><span class="is">University of Manchester · Coursera</span><h3>Industrial Biotechnology</h3><p>Bioprocessing and the translation of biology into manufacturable product.</p><span class="cid">May 2026 · 35X9JE1O67E1</span></article>
+        <article class="cert" data-tilt3d><span class="is">IBM · Coursera</span><h3>Machine Learning Introduction for Everyone</h3><p>Core supervised and unsupervised methods and how models are evaluated.</p><span class="cid">May 2026 · KMSNKJOZDBGJ</span></article>
+        <article class="cert" data-tilt3d><span class="is">Google</span><h3>AI Fundamentals</h3><p>Foundational AI concepts and responsible application of modern models.</p><span class="cid">May 2026 · A5YELIWCFBRA</span></article>
       </div>
     </div>
   </div>
@@ -833,7 +916,31 @@ var cv=function(n){return getComputedStyle(document.documentElement).getProperty
 $("#yr").textContent=new Date().getFullYear();
 
 var P={};
-function palette(){P.a=cv("--fitc");P.b=cv("--dapi");P.c=cv("--cy3");P.wire=cv("--wire");P.dot=cv("--dot");P.ink3=cv("--ink-3");}
+function hex2rgb(h){
+  h=(h||"").trim();
+  if(h.charAt(0)==="#"){
+    if(h.length===4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];
+    return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];
+  }
+  var m=h.match(/[\d.]+/g);
+  return m&&m.length>2?[+m[0],+m[1],+m[2]]:[200,210,230];
+}
+function shade(c,k){
+  var r=hex2rgb(c),o;
+  if(k>=0)o=[r[0]+(255-r[0])*k,r[1]+(255-r[1])*k,r[2]+(255-r[2])*k];
+  else{var d=1+k;o=[r[0]*d,r[1]*d,r[2]*d];}
+  return "rgb("+Math.round(o[0])+","+Math.round(o[1])+","+Math.round(o[2])+")";
+}
+function palette(){
+  P.a=cv("--fitc");P.b=cv("--dapi");P.c=cv("--cy3");
+  P.wire=cv("--wire");P.dot=cv("--dot");P.ink3=cv("--ink-3");
+  P.ink=cv("--ink");P.bg=cv("--bg");
+  P.light=document.documentElement.getAttribute("data-theme")==="light";
+  P.strand1=P.a;P.strand2=P.b;
+  P.strand1L=shade(P.a,.5);P.strand2L=shade(P.b,.5);
+  /* A, T, G, C */
+  P.base=[P.a,P.b,P.c,P.light?shade(P.ink,.34):shade(P.ink,-.1)];
+}
 palette();
 
 /* single rAF driving only on-screen canvases */
@@ -1088,9 +1195,9 @@ function proteinViz(ctx,api,el){
   })();
   var ry=.6,rx=-.18,drag=false,px=0,py=0;
   el.style.touchAction="none";
-  el.addEventListener("pointerdown",function(e){drag=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);});
-  el.addEventListener("pointerup",function(){drag=false;});
-  el.addEventListener("pointercancel",function(){drag=false;});
+  el.addEventListener("pointerdown",function(e){drag=true;px=e.clientX;py=e.clientY;e.preventDefault();noSel(true);try{el.setPointerCapture(e.pointerId);}catch(err){}el.classList.add("drag");});
+  el.addEventListener("pointerup",function(){drag=false;noSel(false);el.classList.remove("drag");});
+  el.addEventListener("pointercancel",function(){drag=false;noSel(false);el.classList.remove("drag");});
   el.addEventListener("pointermove",function(e){
     if(!drag)return;
     ry+=(e.clientX-px)*.008;rx=Math.max(-1.2,Math.min(1.2,rx+(e.clientY-py)*.006));
@@ -1207,10 +1314,363 @@ function leafViz(ctx,api){
   }};
 }
 
+/* ══════════════════════════════════════════════════
+   DNA ENGINE — shared 3D machinery for the double
+   helix, the plasmid map and the helix rules.
+   Painter's-algorithm depth sort, perspective
+   projection, lit spheres. Palette-driven.
+   ══════════════════════════════════════════════════ */
+var TWIST=Math.PI*2/10.5;   /* B-DNA: 10.5 bp per turn */
+var GROOVE=2.44;            /* ~140° strand offset → major + minor groove */
+var BL=["A","T","G","C"];
+function seqGen(n,seed){
+  var s=[],x=(seed||9)>>>0;
+  for(var i=0;i<n;i++){x=(x*1664525+1013904223)>>>0;s.push((x>>>16)&3);}
+  return s;
+}
+function pairOf(b){return b===0?1:(b===1?0:(b===2?3:2));}
+
+/* ── 3D primitive: build a projector for one frame ─ */
+function projector(ry,rx,s,ox,oy,d,zx){
+  var cY=Math.cos(ry),sY=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx);
+  zx=zx||1;
+  return function(x,y,z){
+    x*=s;y*=s;z*=s;
+    var X=x*cY-z*sY, Z=(x*sY+z*cY)*zx;
+    var Y=y*cX-Z*sX, Z2=y*sX+Z*cX;
+    var den=d+Z2; if(den<d*.3)den=d*.3;   /* never cross the camera plane */
+    var f=d/den;
+    return{x:ox+X*f,y:oy+Y*f,z:Z2,f:f};
+  };
+}
+
+/* ── suppress text selection while a molecule is being dragged ── */
+function noSel(on){
+  document.body.classList.toggle("nosel",on);
+  if(on&&window.getSelection){var g=window.getSelection();if(g.removeAllRanges)g.removeAllRanges();}
+}
+
+/* ── lit sphere: flat fill + specular cap ────────── */
+function bead(ctx,p,r,col,hi,al){
+  if(r<.35)return;
+  ctx.globalAlpha=al;
+  ctx.fillStyle=col;
+  ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.2832);ctx.fill();
+  if(r>1.7){
+    ctx.globalAlpha=al*.55;
+    ctx.fillStyle=hi;
+    ctx.beginPath();ctx.arc(p.x-r*.3,p.y-r*.34,r*.44,0,6.2832);ctx.fill();
+  }
+}
+
+/* ══════════ 3D B-DNA DOUBLE HELIX ══════════
+   Two antiparallel backbones wound at a 140°
+   offset so the major and minor grooves read
+   correctly, base pairs rendered as split rungs
+   with hydrogen bonds at the centre.
+   ═══════════════════════════════════════════ */
+function dnaViz(ctx,api,el,cfg){
+  cfg=cfg||{};
+  var BP=cfg.bp||34, R=cfg.R||26, RISE=cfg.rise||8.4, DPTH=cfg.d||400;
+  var seq=seqGen(BP,cfg.seed||9);
+  var ry=(cfg.ry===undefined?.5:cfg.ry), rx=(cfg.rx===undefined?-.16:cfg.rx);
+  var spin=(cfg.spin===undefined?.0034:cfg.spin);
+  var drag=false,px=0,py=0;
+  var mx=0,my=0,tmx=0,tmy=0,sc=0,tsc=0;
+  var flip=cfg.flip||-1;   /* index of a base flipped out of the duplex */
+  /* a long duplex looks wrong tilted far off-axis, so cap the pitch */
+  var RXM=cfg.rxMax||.9;
+
+  if(cfg.drag!==false){
+    el.style.touchAction="none";
+    el.addEventListener("pointerdown",function(e){
+      drag=true;px=e.clientX;py=e.clientY;el.classList.add("drag");
+      e.preventDefault();noSel(true);
+      try{el.setPointerCapture(e.pointerId);}catch(err){}
+    });
+    el.addEventListener("pointerup",function(){drag=false;el.classList.remove("drag");noSel(false);});
+    el.addEventListener("pointercancel",function(){drag=false;el.classList.remove("drag");noSel(false);});
+    el.addEventListener("pointermove",function(e){
+      if(!drag)return;
+      ry+=(e.clientX-px)*.0085;
+      rx=Math.max(-RXM,Math.min(RXM,rx+(e.clientY-py)*.005));
+      px=e.clientX;py=e.clientY;
+    });
+  }
+  if(cfg.parallax&&!RM&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    window.addEventListener("mousemove",function(e){
+      tmx=e.clientX/window.innerWidth-.5;
+      tmy=e.clientY/window.innerHeight-.5;
+    },{passive:true});
+  }
+  if(cfg.scroll&&!RM){
+    window.addEventListener("scroll",function(){tsc=window.scrollY*.0022;},{passive:true});
+  }
+
+  return{frame:function(){
+    var w=api.w,h=api.h;if(!w||!h)return;
+    ctx.clearRect(0,0,w,h);
+    if(!drag&&!RM)ry+=spin;
+    mx+=(tmx-mx)*.055;my+=(tmy-my)*.055;
+    sc+=(tsc-sc)*.09;
+
+    var H=(BP-1)*RISE;
+    var roll=cfg.roll||0, cr=Math.cos(roll), sr=Math.abs(Math.sin(roll));
+    var s=Math.min(((h*cr+w*sr)/H)*(cfg.over||.9),(w*cr+h*sr)/(R*(cfg.wfit||3.4)),cfg.sMax||4.6);
+    if(!(s>0))return;
+    var ox=w/2+(cfg.dx||0)*w, oy=h/2;
+    if(roll){ctx.save();ctx.translate(ox,oy);ctx.rotate(roll);ctx.translate(-ox,-oy);}
+    var pj=projector(ry+sc+mx*.55,rx+my*.32,s,ox,oy,DPTH,cfg.zx||1.35);
+
+    /* strand coordinates */
+    var i,P1=[],P2=[],zmin=1e9,zmax=-1e9;
+    for(i=0;i<BP;i++){
+      var y=i*RISE-H/2, th=i*TWIST;
+      var a=pj(R*Math.cos(th),y,R*Math.sin(th));
+      var fo=(i===flip)?1.85:1;   /* flipped-out base sits proud of the duplex */
+      var b=pj(R*Math.cos(th+GROOVE)*fo,y,R*Math.sin(th+GROOVE)*fo);
+      P1.push(a);P2.push(b);
+      if(a.z<zmin)zmin=a.z; if(a.z>zmax)zmax=a.z;
+      if(b.z<zmin)zmin=b.z; if(b.z>zmax)zmax=b.z;
+    }
+    var zr=Math.max(zmax-zmin,1);
+    function dep(z){return 1-(z-zmin)/zr;}   /* 1 = nearest */
+
+    /* build draw list */
+    var ops=[];
+    for(i=0;i<BP-1;i++){
+      ops.push({z:(P1[i].z+P1[i+1].z)*.5,k:0,a:P1[i],b:P1[i+1],c:0});
+      ops.push({z:(P2[i].z+P2[i+1].z)*.5,k:0,a:P2[i],b:P2[i+1],c:1});
+    }
+    for(i=0;i<BP;i++){
+      ops.push({z:(P1[i].z+P2[i].z)*.5,k:1,a:P1[i],b:P2[i],s:seq[i],i:i});
+      ops.push({z:P1[i].z,k:2,p:P1[i],c:0});
+      ops.push({z:P2[i].z,k:2,p:P2[i],c:1});
+    }
+    ops.sort(function(m,n){return n.z-m.z;});   /* far first */
+
+    var lift=P.light?0:1;
+    if(lift)ctx.globalCompositeOperation="lighter";
+    ctx.lineCap="round";
+    var bw=Math.max(1.1,s*1.15), rad=Math.max(1.1,s*.92), fmax=2.2;
+    var lets=cfg.letters&&s*3.1>7.4;
+    if(lets)ctx.font=Math.round(s*3.1)+"px "+"ui-monospace,SFMono-Regular,Menlo,monospace";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+
+    for(i=0;i<ops.length;i++){
+      var o=ops[i],dd=dep(o.z),al=.16+dd*dd*.84;
+      if(o.k===0){
+        /* sugar-phosphate backbone */
+        ctx.globalAlpha=al*.95;
+        ctx.strokeStyle=o.c?P.strand2:P.strand1;
+        ctx.lineWidth=bw*Math.min(o.a.f,fmax)*(.55+dd*.75);
+        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
+      }else if(o.k===1){
+        /* base pair: two halves + hydrogen bonds */
+        var b1=o.s,b2=pairOf(b1);
+        var da=dep(o.a.z),db=dep(o.b.z);
+        var ax=o.a.x,ay=o.a.y,bx=o.b.x,by=o.b.y;
+        var m1x=ax+(bx-ax)*.43,m1y=ay+(by-ay)*.43;
+        var m2x=ax+(bx-ax)*.57,m2y=ay+(by-ay)*.57;
+        ctx.lineWidth=Math.max(.9,bw*.82*Math.min(o.a.f,fmax)*(.5+dd*.7));
+        ctx.globalAlpha=(.16+da*da*.84)*.82;
+        ctx.strokeStyle=P.base[b1];
+        ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(m1x,m1y);ctx.stroke();
+        ctx.globalAlpha=(.16+db*db*.84)*.82;
+        ctx.strokeStyle=P.base[b2];
+        ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(m2x,m2y);ctx.stroke();
+        ctx.globalAlpha=al*.42;
+        ctx.strokeStyle=P.wire;
+        ctx.lineWidth=Math.max(.6,bw*.3);
+        ctx.beginPath();ctx.moveTo(m1x,m1y);ctx.lineTo(m2x,m2y);ctx.stroke();
+        if(lets){
+          if(da>.56){
+            ctx.globalAlpha=(da-.56)/.44;ctx.fillStyle=P.base[b1];
+            ctx.fillText(BL[b1],ax+(bx-ax)*.17,ay+(by-ay)*.17);
+          }
+          if(db>.56){
+            ctx.globalAlpha=(db-.56)/.44;ctx.fillStyle=P.base[b2];
+            ctx.fillText(BL[b2],bx+(ax-bx)*.17,by+(ay-by)*.17);
+          }
+        }
+      }else{
+        /* phosphate bead */
+        var r=rad*Math.min(o.p.f,fmax)*(.6+dd*.7);
+        bead(ctx,o.p,r,o.c?P.strand2:P.strand1,o.c?P.strand2L:P.strand1L,al);
+        if(dd>.8){
+          ctx.globalAlpha=(dd-.8)*.5;
+          ctx.fillStyle=o.c?P.strand2:P.strand1;
+          ctx.beginPath();ctx.arc(o.p.x,o.p.y,r*4.2,0,6.2832);ctx.fill();
+        }
+      }
+    }
+    ctx.globalCompositeOperation="source-over";
+    if(roll)ctx.restore();
+    ctx.globalAlpha=1;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  }};
+}
+
+/* ══════════ 3D PLASMID — twisted circular dsDNA ══════════
+   The CAR construct as a closed circle: the duplex is wound
+   around the ring so the grooves stay visible, with a light
+   writhe out of plane. Feature arcs and the diagnostic-digest
+   cut sites ride on tracks outside and inside the tube.
+   ═════════════════════════════════════════════════════════ */
+function plasmidViz(ctx,api,el){
+  var TOT=8420;                       /* 2,312 + 6,108 bp from the diagnostic digest */
+  var Rr=62, rt=9, K=22, STEP=352;
+  var CUT=[0,2312/TOT];
+  var OUT=[
+    {a:0,b:2312/TOT,c:0,l:"2,312 bp · clone"},
+    {a:2312/TOT,b:1,c:1,l:"6,108 bp · vector"}
+  ];
+  var INN=[
+    {a:.030,b:.030+828/TOT*.92,c:2,l:"insert A · 828 bp"},
+    {a:.045+828/TOT*.92,b:.045+(828+1553)/TOT*.92,c:3,l:"insert B · 1,553 bp"}
+  ];
+  var ry=.5,rx=-.62,drag=false,px=0,py=0;
+  el.style.touchAction="none";
+  el.addEventListener("pointerdown",function(e){
+    drag=true;px=e.clientX;py=e.clientY;el.classList.add("drag");
+    e.preventDefault();noSel(true);
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  el.addEventListener("pointerup",function(){drag=false;el.classList.remove("drag");noSel(false);});
+  el.addEventListener("pointercancel",function(){drag=false;el.classList.remove("drag");noSel(false);});
+  el.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    ry+=(e.clientX-px)*.0085;
+    rx=Math.max(-1.35,Math.min(-.12,rx+(e.clientY-py)*.005));
+    px=e.clientX;py=e.clientY;
+  });
+
+  return{frame:function(){
+    var w=api.w,h=api.h;if(!w||!h)return;
+    ctx.clearRect(0,0,w,h);
+    if(!drag&&!RM)ry+=.0038;
+    var s=Math.min(w/(Rr*2.34+rt*7),h/(Rr*1.95+rt*6))*.92;
+    if(!(s>0))return;
+    var ox=w/2,oy=h/2+h*.07;   /* nudged clear of the legend */
+    var pj=projector(ry,rx,s,ox,oy,460,1);
+
+    /* ring frame: C(u) with a gentle supercoil out of plane */
+    function ring(u){
+      var cu=Math.cos(u),su=Math.sin(u);
+      return[Rr*cu,Math.sin(u*3)*rt*.55,Rr*su,cu,su];
+    }
+    function strand(u,ph,k){
+      var g=ring(u),a=k*u+ph;
+      var ca=Math.cos(a),sa=Math.sin(a);
+      return pj(g[0]+rt*ca*g[3], g[1]+rt*sa, g[2]+rt*ca*g[4]);
+    }
+    function track(u,mul){
+      var g=ring(u);
+      return pj(g[0]+rt*mul*g[3], g[1], g[2]+rt*mul*g[4]);
+    }
+
+    var i,ops=[],zmin=1e9,zmax=-1e9,A=[],B=[];
+    for(i=0;i<=STEP;i++){
+      var u=i/STEP*6.2832;
+      var a=strand(u,0,K), b=strand(u,GROOVE,K);
+      A.push(a);B.push(b);
+      if(a.z<zmin)zmin=a.z;if(a.z>zmax)zmax=a.z;
+      if(b.z<zmin)zmin=b.z;if(b.z>zmax)zmax=b.z;
+    }
+    var zr=Math.max(zmax-zmin,1);
+    function dep(z){return 1-(z-zmin)/zr;}
+    for(i=0;i<STEP;i++){
+      ops.push({z:(A[i].z+A[i+1].z)*.5,k:0,a:A[i],b:A[i+1],c:0});
+      ops.push({z:(B[i].z+B[i+1].z)*.5,k:0,a:B[i],b:B[i+1],c:1});
+      if(i%2===0)ops.push({z:(A[i].z+B[i].z)*.5,k:1,a:A[i],b:B[i],s:(i>>1)&3});
+    }
+    /* feature arcs */
+    function arcOps(list,mul,thick){
+      list.forEach(function(F){
+        var n=Math.max(3,Math.round((F.b-F.a)*STEP));
+        var prev=null;
+        for(var j=0;j<=n;j++){
+          var u=(F.a+(F.b-F.a)*j/n)*6.2832;
+          var p=track(u,mul);
+          if(prev)ops.push({z:(prev.z+p.z)*.5,k:2,a:prev,b:p,c:F.c,t:thick});
+          prev=p;
+        }
+      });
+    }
+    arcOps(OUT,2.9,3.1);
+    arcOps(INN,-2.4,2.2);
+    /* cut sites */
+    CUT.forEach(function(cu){
+      var u=cu*6.2832;
+      ops.push({z:track(u,0).z-2,k:4,a:track(u,-3.4),b:track(u,4.2)});
+    });
+
+    ops.sort(function(m,n){return n.z-m.z;});
+    ctx.lineCap="round";
+    var bw=Math.max(.9,s*1.05);
+
+    for(i=0;i<ops.length;i++){
+      var o=ops[i],dd=dep(o.z),al=.15+dd*dd*.85;
+      if(o.k===0){
+        ctx.globalAlpha=al*.9;
+        ctx.strokeStyle=o.c?P.strand2:P.strand1;
+        ctx.lineWidth=bw*o.a.f*(.5+dd*.8);
+        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
+      }else if(o.k===1){
+        ctx.globalAlpha=al*.6;
+        ctx.strokeStyle=P.base[o.s];
+        ctx.lineWidth=Math.max(.7,bw*.62*o.a.f);
+        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
+      }else if(o.k===2){
+        ctx.globalAlpha=Math.min(1,al*1.15);
+        ctx.strokeStyle=P.base[o.c];
+        ctx.lineWidth=Math.max(2,o.t*s*.95*o.a.f);
+        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
+      }else if(o.k===3){
+        if(dd<.34)continue;
+        ctx.globalAlpha=Math.min(1,(dd-.34)*2.4);
+        ctx.fillStyle=P.base[o.c];
+        ctx.font="9px ui-monospace,SFMono-Regular,Menlo,monospace";
+        ctx.textAlign=o.p.x<ox?"right":"left";
+        ctx.textBaseline="middle";
+        ctx.fillText(o.l,o.p.x+(o.p.x<ox?-3:3),o.p.y);
+      }else{
+        ctx.globalAlpha=al*.8;
+        ctx.strokeStyle=P.c;
+        ctx.setLineDash([2,2.6]);
+        ctx.lineWidth=Math.max(.9,s*.5);
+        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+    /* legend */
+    ctx.font="9px ui-monospace,SFMono-Regular,Menlo,monospace";
+    ctx.textAlign="left";ctx.textBaseline="middle";
+    for(i=0;i<OUT.length+INN.length;i++){
+      var F=i<OUT.length?OUT[i]:INN[i-OUT.length],ly=13+i*13;
+      ctx.globalAlpha=.95;ctx.fillStyle=P.base[F.c];
+      ctx.fillRect(11,ly-1.5,9,3);
+      ctx.globalAlpha=.72;ctx.fillStyle=P.ink3;
+      ctx.fillText(F.l,24,ly);
+    }
+    /* hub label */
+    ctx.globalAlpha=.92;ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle=P.ink;
+    ctx.font="600 15px Inter,system-ui,sans-serif";
+    ctx.fillText("8,420 bp",ox,oy-6);
+    ctx.fillStyle=P.ink3;
+    ctx.font="9px ui-monospace,SFMono-Regular,Menlo,monospace";
+    ctx.fillText("CAR CONSTRUCT",ox,oy+9);
+    ctx.globalAlpha=1;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  }};
+}
+
 $$("[data-viz]").forEach(function(c){
   var k=c.getAttribute("data-viz");
+  if(k==="nanobody"||k==="helix"||k==="plasmid")c.classList.add("grab");
   mount(c,function(ctx,api,el){
     if(k==="gel")return gelViz(ctx,api);
+    if(k==="helix")return dnaViz(ctx,api,el,{bp:17,R:26,rise:8.6,seed:1553,over:1,wfit:3.5,zx:1.3,roll:.36,spin:.0044,rx:-.2,letters:true,flip:8});
+    if(k==="plasmid")return plasmidViz(ctx,api,el);
     if(k==="nanobody")return proteinViz(ctx,api,el);
     if(k==="hplc")return hplcViz(ctx,api);
     if(k==="network")return netViz(ctx,api);
@@ -1305,6 +1765,99 @@ if(!RM){
     }
   },{passive:true});
 }
+
+/* ══════════ HELIX RULES — section dividers ══════════
+   A rotating helix projected to 2D is two phase-shifted
+   sine curves; translating one full period reproduces the
+   rotation exactly, so this loops seamlessly with no JS
+   per frame.
+   ════════════════════════════════════════════════════ */
+(function(){
+  var SVGNS="http://www.w3.org/2000/svg";
+  var W=1440,HH=52,PER=170,AMP=13,CY=HH/2;
+  function y1(x){return CY+Math.sin(x/PER*6.2832)*AMP;}
+  function y2(x){return CY+Math.sin(x/PER*6.2832+Math.PI)*AMP;}
+  function path(fn){
+    var d="",x;
+    for(x=0;x<=W+PER;x+=5)d+=(x?"L":"M")+x.toFixed(1)+" "+fn(x).toFixed(2);
+    return d;
+  }
+  function build(){
+    var svg=document.createElementNS(SVGNS,"svg");
+    svg.setAttribute("viewBox","0 0 "+W+" "+HH);
+    svg.setAttribute("preserveAspectRatio","none");
+    svg.setAttribute("aria-hidden","true");
+    var g=document.createElementNS(SVGNS,"g");
+    g.setAttribute("class","hx");
+    g.style.setProperty("--per",PER+"px");
+    /* rungs first so the strands read as being in front */
+    for(var x=0;x<=W+PER;x+=PER/12){
+      var a=y1(x),b=y2(x),ln=document.createElementNS(SVGNS,"line");
+      ln.setAttribute("x1",x.toFixed(1));ln.setAttribute("y1",a.toFixed(2));
+      ln.setAttribute("x2",x.toFixed(1));ln.setAttribute("y2",b.toFixed(2));
+      ln.setAttribute("class","rg b"+(Math.round(x/(PER/12))%4));
+      /* rungs near the helix edge are side-on: fade them */
+      ln.style.opacity=(.22+Math.abs(a-b)/(AMP*2)*.72).toFixed(3);
+      g.appendChild(ln);
+    }
+    [["s1",y1],["s2",y2]].forEach(function(p){
+      var el=document.createElementNS(SVGNS,"path");
+      el.setAttribute("d",path(p[1]));
+      el.setAttribute("class",p[0]);
+      g.appendChild(el);
+    });
+    svg.appendChild(g);
+    var wrap=document.createElement("div");
+    wrap.className="dnarule";wrap.setAttribute("aria-hidden","true");
+    wrap.appendChild(svg);
+    return wrap;
+  }
+  ["experience","projects","skills","leadership","awards","certs","interests","contact"]
+    .forEach(function(id){
+      var sec=document.getElementById(id);
+      if(sec&&sec.parentNode)sec.parentNode.insertBefore(build(),sec);
+    });
+})();
+
+/* ══════════ 3D TILT — cards respond to the pointer ══════════ */
+if(!RM&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  $$("[data-tilt3d]").forEach(function(el){
+    var raf=0,tx=0,ty=0,on=false;
+    function apply(){
+      raf=0;
+      el.style.transform=on
+        ? "perspective(900px) rotateX("+ty.toFixed(2)+"deg) rotateY("+tx.toFixed(2)+"deg) translateY(-5px) scale(1.012)"
+        : "";
+    }
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      var u=(e.clientX-r.left)/r.width-.5, v=(e.clientY-r.top)/r.height-.5;
+      tx=u*11;ty=-v*9;
+      if(!on){on=true;el.classList.add("tilting");}
+      el.style.setProperty("--mx",(e.clientX-r.left)+"px");
+      el.style.setProperty("--my",(e.clientY-r.top)+"px");
+      if(!raf)raf=requestAnimationFrame(apply);
+    },{passive:true});
+    el.addEventListener("pointerleave",function(){
+      on=false;el.classList.remove("tilting");
+      if(!raf)raf=requestAnimationFrame(apply);
+    });
+  });
+}
+
+/* ══════════ HERO HELIX ══════════ */
+(function(){
+  var c=$("#helix");if(!c)return;
+  mount(c,function(ctx,api,el){
+    return dnaViz(ctx,api,el,{
+      bp:42,R:26,rise:8.6,seed:2027,
+      over:1.42,wfit:3.15,zx:1.5,d:390,
+      spin:.0030,rx:-.13,rxMax:.5,sMax:4.4,
+      parallax:true,scroll:true,letters:true
+    });
+  });
+})();
+
 })();
 </script>
 </body>
