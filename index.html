@@ -215,6 +215,34 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 @keyframes sl{100%{left:100%}}
 @media(max-width:760px){.sind{display:none}}
 
+/* portrait, riding over the helix in the hero */
+.hshot{
+  margin:0;position:relative;aspect-ratio:1/1;border-radius:var(--r3);overflow:hidden;
+  border:1px solid var(--line-2);background:var(--panel);box-shadow:var(--sh);
+  pointer-events:auto;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:border-color .45s var(--e),transform .45s var(--e),box-shadow .5s var(--e);
+}
+.hshot img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;
+  transition:transform .9s var(--e)}
+.hshot:hover img{transform:scale(1.045)}
+.hshot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(195deg,transparent 46%,color-mix(in srgb,var(--bg) 48%,transparent));
+}
+@media(min-width:1025px){
+  .hero .wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,23vw,300px);
+    grid-template-areas:"copy shot";gap:clamp(30px,4vw,60px);align-items:center;
+  }
+  .hcopy{grid-area:copy;min-width:0}
+  .hshot{grid-area:shot}
+}
+/* on narrow screens it becomes an avatar above the name */
+@media(max-width:1024px){
+  .hshot{width:clamp(84px,22vw,116px);border-radius:50%;margin-bottom:24px}
+}
+
 /* ══ ABOUT ═══════════════════════════════════════ */
 .two{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(24px,4vw,52px);align-items:start}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
@@ -231,19 +259,6 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 .mini .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:6px}
 .mini .v{font-size:18px;font-weight:600;letter-spacing:-.02em;display:block}
 .mini .s{font-size:12.5px;color:var(--ink-3);display:block;margin-top:3px}
-.shot{
-  margin:0;position:relative;aspect-ratio:1/1;border-radius:var(--r2);overflow:hidden;
-  border:1px solid var(--line);background:var(--panel);
-  transition:border-color .4s var(--e),transform .4s var(--e),box-shadow .5s var(--e);
-}
-.shot:hover{border-color:var(--line-2);box-shadow:var(--sh)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
-  transition:transform .9s var(--e)}
-.shot:hover img{transform:scale(1.045)}
-.shot::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(190deg,transparent 42%,color-mix(in srgb,var(--bg) 55%,transparent));
-}
 .lang{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .lang span{font-family:var(--f-mono);font-size:11px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);color:var(--ink-2)}
 .tlrow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -425,7 +440,7 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
 .hero .wrap .tag,.hero .wrap h1,.hero .wrap .roles,.hero .wrap .rot,
 .hero .wrap .cta,.hero .wrap .readout{pointer-events:auto}
 @media(min-width:1025px){
-  .hero h1,.hero .roles,.hero .rot{max-width:min(660px,100%)}
+  .hero h1,.hero .roles,.hero .rot{max-width:100%}
   .hero .cta{width:-moz-fit-content;width:fit-content}
 }
 @media(max-width:1024px){
@@ -520,6 +535,10 @@ body.nosel{-webkit-user-select:none;user-select:none}
 <header class="hero" id="home">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
+    <figure class="hshot" data-tilt3d>
+      <img src="aarav.jpg" alt="Aarav Shah" width="1100" height="1100" decoding="async" />
+    </figure>
+    <div class="hcopy">
     <h1><span class="ln"><span>Aarav</span></span><span class="ln"><span class="chan">Shah</span></span></h1>
     <span class="tag"><i></i> Manipal · B.Tech Biotechnology · Class of 2027</span>
     <p class="roles">Biotechnology Engineer <s>/</s> Computational Biology Enthusiast <s>/</s> AI Researcher</p>
@@ -535,6 +554,7 @@ body.nosel{-webkit-user-select:none;user-select:none}
       <div><span class="n"><span class="ct" data-to="8.94" data-dec="2">0</span></span><span class="l">CGPA / 10</span></div>
       <div><span class="n">AIR <span class="ct" data-to="1312">0</span><small><span class="ct" data-to="93.9" data-dec="1">0</span>%ile</small></span><span class="l">GATE 2026 BT</span></div>
       <div><span class="n">3</span><span class="l">Research labs</span></div>
+    </div>
     </div>
   </div>
   <div class="sind" aria-hidden="true"><span class="rl"></span><span>Scroll</span></div>
@@ -561,9 +581,6 @@ body.nosel{-webkit-user-select:none;user-select:none}
         </div>
       </div>
       <div class="cardset rv">
-        <figure class="shot" data-tilt3d>
-          <img src="aarav.jpg" alt="Aarav Shah" width="1100" height="1100" decoding="async" />
-        </figure>
         <div class="mini" data-tilt3d><span class="k">Degree</span><span class="v">B.Tech Biotechnology Engineering</span><span class="s">Minor in Pharmaceutical Biotechnology</span></div>
         <div class="mini" data-tilt3d><span class="k">Institute</span><span class="v">Manipal Institute of Technology</span><span class="s">Manipal Academy of Higher Education · 2023–2027</span></div>
         <div class="mini" data-tilt3d><span class="k">Standing</span><span class="v">CGPA 8.94 / 10</span><span class="s">Achievers Scholarship — top 5 of the top decile</span></div>
@@ -1088,11 +1105,11 @@ $$("[data-rec] .rhead").forEach(function(b){
 });
 
 /* portrait: if the file is not there yet, leave no gap behind */
-$$(".shot img").forEach(function(im){
+$$(".hshot img").forEach(function(im){
   im.addEventListener("error",function(){
-    var f=im.closest(".shot"); if(f)f.style.display="none";
+    var f=im.closest(".hshot"); if(f)f.style.display="none";
   });
-  if(im.complete&&im.naturalWidth===0){var f=im.closest(".shot");if(f)f.style.display="none";}
+  if(im.complete&&im.naturalWidth===0){var f=im.closest(".hshot");if(f)f.style.display="none";}
 });
 
 /* award glow */
