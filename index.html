@@ -135,11 +135,9 @@ html[data-theme="light"] .btn.solid{color:#fff}
   background:color-mix(in srgb,var(--bg) 76%,transparent);border-bottom-color:var(--line);
   backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
 }
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em}
-.brand i{
-  width:8px;height:8px;border-radius:50%;background:var(--fitc);
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--fitc) 16%,transparent);animation:bl 3s var(--e) infinite;
-}
+.brand{display:flex;align-items:center}
+.brand svg{width:26px;height:26px;display:block;transition:transform .6s var(--e)}
+.brand:hover svg{transform:rotate(10deg) scale(1.07)}
 @keyframes bl{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
 .tools{display:flex;align-items:center;gap:9px}
 .iconb{
@@ -183,7 +181,7 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
   border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:24px;
 }
 .tag i{width:6px;height:6px;border-radius:50%;background:var(--cy3);animation:bl 2.2s infinite}
-.hero h1{font-size:clamp(44px,10vw,112px);font-weight:700;letter-spacing:-.05em;line-height:.94;margin:0 0 20px}
+.hero h1{font-size:clamp(44px,10vw,112px);font-weight:700;letter-spacing:-.05em;line-height:.94;margin:0 0 18px}
 .hero h1 .ln{display:block;overflow:hidden}
 .hero h1 .ln>span{display:block;transform:translateY(106%);animation:up 1s var(--e) forwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.09s}
@@ -202,7 +200,12 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
   border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--line);max-width:720px;
 }
-@media(max-width:640px){.readout{grid-template-columns:1fr 1fr}}
+.readout.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.readout .n small{font-size:.5em;font-weight:600;letter-spacing:0;color:var(--fitc);margin-left:9px;white-space:nowrap}
+@media(max-width:640px){
+  .readout,.readout.three{grid-template-columns:1fr 1fr}
+  .readout.three div:nth-child(2){grid-column:1/-1;order:3}
+}
 .readout div{background:color-mix(in srgb,var(--bg) 82%,transparent);padding:15px 16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .readout .n{font-size:clamp(19px,2.4vw,25px);font-weight:700;letter-spacing:-.035em;display:block;line-height:1.15}
 .readout .l{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:5px}
@@ -221,17 +224,37 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 }
 .quote em{font-style:normal;color:var(--fitc)}
 .cardset{display:grid;gap:11px}
-.mini{padding:18px 20px;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);transition:border-color .4s var(--e),transform .4s var(--e)}
+.mini{padding:18px 20px;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  transition:border-color .4s var(--e),transform .4s var(--e)}
 .mini:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .mini .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:6px}
 .mini .v{font-size:18px;font-weight:600;letter-spacing:-.02em;display:block}
 .mini .s{font-size:12.5px;color:var(--ink-3);display:block;margin-top:3px}
+.shot{
+  margin:0;position:relative;aspect-ratio:3/2;border-radius:var(--r2);overflow:hidden;
+  border:1px solid var(--line);background:var(--panel);
+  transition:border-color .4s var(--e),transform .4s var(--e),box-shadow .5s var(--e);
+}
+.shot:hover{border-color:var(--line-2);box-shadow:var(--sh)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;
+  transition:transform .9s var(--e)}
+.shot:hover img{transform:scale(1.045)}
+.shot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(190deg,transparent 42%,color-mix(in srgb,var(--bg) 55%,transparent));
+}
 .lang{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .lang span{font-family:var(--f-mono);font-size:11px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);color:var(--ink-2)}
 .tlrow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
 .tlrow:last-child{border-bottom:0}
 .tlrow .y{font-family:var(--f-mono);font-size:11.5px;color:var(--fitc)}
 .tlrow .x{font-size:14px;color:var(--ink-2)}
+.tlrow .up{
+  font-family:var(--f-mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dapi);border:1px solid color-mix(in srgb,var(--dapi) 42%,transparent);
+  border-radius:999px;padding:2px 8px;margin-right:9px;display:inline-block;vertical-align:1px;
+}
 
 /* ══ RECORDS (experience + projects) ═════════════ */
 .stack{display:grid;gap:16px}
@@ -380,17 +403,21 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
    ══════════════════════════════════════════════════ */
 
 /* hero double helix sits between the particle field and the copy */
+/* fixed to the viewport so the duplex runs from the hero to the
+   footer, not just down the first screen */
 #helix{
-  position:absolute;top:0;right:0;height:100%;width:56%;z-index:1;
-  cursor:grab;touch-action:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%),
-                     linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);
+  position:fixed;top:0;right:0;height:100vh;width:52%;z-index:1;
+  cursor:grab;touch-action:none;transition:opacity .55s var(--e);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),
+                     linear-gradient(180deg,transparent,#000 10%,#000 100%);
   -webkit-mask-composite:source-in;
-          mask-image:linear-gradient(90deg,transparent,#000 32%),
-                     linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 34%),
+                     linear-gradient(180deg,transparent,#000 10%,#000 100%);
           mask-composite:intersect;
 }
 #helix.drag{cursor:grabbing}
+/* past the hero it drops right back so body copy always stays legible */
+#helix.past{opacity:.2;pointer-events:none}
 /* let drags reach the helix through the hero's transparent column.
    The copy blocks are full-width boxes, so they also have to be
    reined in or they intercept the pointer over the helix. */
@@ -402,17 +429,17 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
   .hero .cta{width:-moz-fit-content;width:fit-content}
 }
 @media(max-width:1024px){
-  /* drop it to the lower right so it never crosses the headline */
   #helix{
-    width:72%;height:76%;top:auto;bottom:0;opacity:.46;pointer-events:none;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 56%),
-                       linear-gradient(180deg,transparent,#000 24%,#000 88%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 56%),
-                       linear-gradient(180deg,transparent,#000 24%,#000 88%,transparent);
+    width:68%;opacity:.42;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 54%),
+                       linear-gradient(180deg,transparent,#000 10%,#000 100%);
+            mask-image:linear-gradient(90deg,transparent,#000 54%),
+                       linear-gradient(180deg,transparent,#000 10%,#000 100%);
   }
+  #helix.past{opacity:.18}
   .hero .wrap{pointer-events:auto}
 }
-@media(max-width:640px){#helix{width:80%;height:62%;opacity:.38}}
+@media(max-width:640px){#helix{width:80%;opacity:.24}#helix.past{opacity:.12}}
 
 body.nosel{-webkit-user-select:none;user-select:none}
 
@@ -454,9 +481,16 @@ body.nosel{-webkit-user-select:none;user-select:none}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="halo" aria-hidden="true"></div>
+<canvas id="helix" aria-label="Interactive 3D DNA double helix" role="img"></canvas>
 
 <div class="top" id="top">
-  <a class="brand" href="#home"><i></i> Aarav Shah</a>
+  <a class="brand" href="#home" aria-label="Back to top">
+    <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" aria-hidden="true">
+      <path d="M10 3c0 6.5 12 6.5 12 13s-12 6.5-12 13" stroke="var(--fitc)" stroke-width="2.4"/>
+      <path d="M22 3c0 6.5-12 6.5-12 13s12 6.5 12 13" stroke="var(--dapi)" stroke-width="2.4"/>
+      <path d="M11.9 8.4h8.2M10 16h12M11.9 23.6h8.2" stroke="var(--cy3)" stroke-width="1.9"/>
+    </svg>
+  </a>
   <nav class="topnav" id="topnav" aria-label="Sections">
     <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>
@@ -485,10 +519,9 @@ body.nosel{-webkit-user-select:none;user-select:none}
 
 <header class="hero" id="home">
   <canvas id="field" aria-hidden="true"></canvas>
-  <canvas id="helix" aria-label="Interactive 3D DNA double helix" role="img"></canvas>
   <div class="wrap">
-    <span class="tag"><i></i> Manipal · B.Tech Biotechnology · Class of 2027</span>
     <h1><span class="ln"><span>Aarav</span></span><span class="ln"><span class="chan">Shah</span></span></h1>
+    <span class="tag"><i></i> Manipal · B.Tech Biotechnology · Class of 2027</span>
     <p class="roles">Biotechnology Engineer <s>/</s> Computational Biology Enthusiast <s>/</s> AI Researcher</p>
     <div class="rot" aria-live="polite"><span class="k">focus</span><span class="v" id="rot">Antibody Engineering</span><span class="car" aria-hidden="true"></span></div>
     <div class="cta">
@@ -498,10 +531,9 @@ body.nosel{-webkit-user-select:none;user-select:none}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></a>
       <a class="btn" href="#contact">Contact me</a>
     </div>
-    <div class="readout">
+    <div class="readout three">
       <div><span class="n"><span class="ct" data-to="8.94" data-dec="2">0</span></span><span class="l">CGPA / 10</span></div>
-      <div><span class="n">AIR <span class="ct" data-to="1312">0</span></span><span class="l">GATE 2026 BT</span></div>
-      <div><span class="n"><span class="ct" data-to="93.9" data-dec="1">0</span></span><span class="l">Percentile</span></div>
+      <div><span class="n">AIR <span class="ct" data-to="1312">0</span><small><span class="ct" data-to="93.9" data-dec="1">0</span>%ile</small></span><span class="l">GATE 2026 BT</span></div>
       <div><span class="n">3</span><span class="l">Research labs</span></div>
     </div>
   </div>
@@ -514,7 +546,7 @@ body.nosel{-webkit-user-select:none;user-select:none}
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow"><b>01</b> About</p>
-      <h2 class="t">Bench and terminal,<br>same problem.</h2>
+      <h2 class="t">Predict it dry.<br>Prove it wet.</h2>
     </div>
     <div class="two">
       <div class="rv">
@@ -525,10 +557,13 @@ body.nosel{-webkit-user-select:none;user-select:none}
           <div class="tlrow"><span class="y">2024</span><span class="x">Bio-based CT scanner cooling system wins pre-incubation support from 200 hackathon entries.</span></div>
           <div class="tlrow"><span class="y">2025</span><span class="x">QC internship at Lincoln Pharmaceuticals; ALKBH6 characterisation; Head of Biotechnology at PRISM; Perplexity Campus Partner.</span></div>
           <div class="tlrow"><span class="y">2026</span><span class="x">GATE AIR 1312; CAR construct cloned into the gene therapy pipeline at Reliance Life Sciences; QSTR minor project underway.</span></div>
-          <div class="tlrow"><span class="y">2027</span><span class="x">Six-month nanobody dissertation at ACTREC, Tata Memorial Centre. Graduation.</span></div>
+          <div class="tlrow"><span class="y">2027</span><span class="x"><b class="up">Upcoming</b>Six-month nanobody dissertation at ACTREC, Tata Memorial Centre. Graduation.</span></div>
         </div>
       </div>
       <div class="cardset rv">
+        <figure class="shot" data-tilt3d>
+          <img src="aarav.jpg" alt="Aarav Shah" width="1536" height="1024" decoding="async" />
+        </figure>
         <div class="mini" data-tilt3d><span class="k">Degree</span><span class="v">B.Tech Biotechnology Engineering</span><span class="s">Minor in Pharmaceutical Biotechnology</span></div>
         <div class="mini" data-tilt3d><span class="k">Institute</span><span class="v">Manipal Institute of Technology</span><span class="s">Manipal Academy of Higher Education · 2023–2027</span></div>
         <div class="mini" data-tilt3d><span class="k">Standing</span><span class="v">CGPA 8.94 / 10</span><span class="s">Achievers Scholarship — top 5 of the top decile</span></div>
@@ -621,7 +656,7 @@ body.nosel{-webkit-user-select:none;user-select:none}
           <span class="rmeta">
             <span class="rtop"><span class="h3" role="heading" aria-level="3">Lincoln Pharmaceuticals</span><span class="pill past">Jun – Jul 2025</span></span>
             <span class="rsub">Quality Control Intern · Microbiology and Analytical QC</span>
-            <span class="rline">WHO-cGMP and ISO 9001:2015 certified manufacturer, exporting to 60+ countries · Ahmedabad</span>
+            <span class="rline">Sterility, endotoxin and assay testing — the checks a batch has to clear before it ships · Ahmedabad</span>
             <span class="tagset"><span class="tg">Microbial Limit Testing</span><span class="tg">Bacterial Endotoxin Testing</span><span class="tg">HPLC</span><span class="tg">UV-Vis / IR</span><span class="tg">GLP documentation</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -995,6 +1030,8 @@ window.addEventListener("scroll",function(){
   var p=h>0?Math.min(window.scrollY/h,1):0;
   var rail=$("#index");
   if(rail)prog.style.height=(rail.offsetHeight*p)+"px";
+  var hx=$("#helix");
+  if(hx)hx.classList.toggle("past",window.scrollY>window.innerHeight*.62);
 },{passive:true});
 var spy=new IntersectionObserver(function(es){es.forEach(function(e){
   if(!e.isIntersecting)return;
@@ -1048,6 +1085,14 @@ $$("[data-rec] .rhead").forEach(function(b){
     b.setAttribute("aria-expanded",o?"true":"false");
     if(o)setTimeout(function(){window.dispatchEvent(new Event("resize"));},640);
   });
+});
+
+/* portrait: if the file is not there yet, leave no gap behind */
+$$(".shot img").forEach(function(im){
+  im.addEventListener("error",function(){
+    var f=im.closest(".shot"); if(f)f.style.display="none";
+  });
+  if(im.complete&&im.naturalWidth===0){var f=im.closest(".shot");if(f)f.style.display="none";}
 });
 
 /* award glow */
