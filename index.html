@@ -239,10 +239,9 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
   -webkit-mask-image:radial-gradient(46% 50% at 54% 45%,#000 38%,rgba(0,0,0,.42) 74%,transparent 100%);
           mask-image:radial-gradient(46% 50% at 54% 45%,#000 38%,rgba(0,0,0,.42) 74%,transparent 100%);
 }
-html[data-theme="dark"] .hshot img{filter:contrast(1.07) brightness(.84) saturate(.94)}
-html[data-theme="light"] .hshot img{filter:contrast(1.02)}
+html[data-theme="dark"] .hshot img{filter:url(#duo-dark)}
+html[data-theme="light"] .hshot img{filter:url(#duo-light)}
 .hshot:hover img{transform:scale(1.035)}
-html[data-theme="dark"] .hshot:hover img{filter:contrast(1.07) brightness(.95) saturate(1)}
 @media(min-width:1025px){
   .hero .wrap{
     display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,23vw,300px);
@@ -417,6 +416,7 @@ html[data-theme="light"] .tab.on{color:#fff}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:10px;
   justify-content:space-between;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;color:var(--ink-3)}
 
+#duofx{position:absolute;width:0;height:0;overflow:hidden}
 #halo{position:fixed;top:0;left:0;width:360px;height:360px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;
   background:radial-gradient(circle,color-mix(in srgb,var(--fitc) 11%,transparent),transparent 62%);
   transition:opacity .6s var(--e);mix-blend-mode:screen}
@@ -513,6 +513,35 @@ body.nosel{-webkit-user-select:none;user-select:none}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="halo" aria-hidden="true"></div>
+
+<!-- duotone ramps: DAPI violet in the shadows, FITC green through the
+     midtones, near-white mint in the highlights -->
+<svg id="duofx" aria-hidden="true" focusable="false"><defs>
+  <filter id="duo-dark" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="
+      .2126 .7152 .0722 0 0
+      .2126 .7152 .0722 0 0
+      .2126 .7152 .0722 0 0
+      0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.063 0.275 0.706"/>
+      <feFuncG type="table" tableValues="0.078 0.518 0.851"/>
+      <feFuncB type="table" tableValues="0.243 0.502 0.808"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="duo-light" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="
+      .2126 .7152 .0722 0 0
+      .2126 .7152 .0722 0 0
+      .2126 .7152 .0722 0 0
+      0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.114 0.294 0.945"/>
+      <feFuncG type="table" tableValues="0.129 0.545 0.984"/>
+      <feFuncB type="table" tableValues="0.345 0.514 0.969"/>
+    </feComponentTransfer>
+  </filter>
+</defs></svg>
 <canvas id="helix" aria-label="Interactive 3D DNA double helix" role="img"></canvas>
 
 <div class="top" id="top">
