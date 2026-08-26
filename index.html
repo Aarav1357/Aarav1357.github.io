@@ -221,7 +221,17 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
   margin:0;position:relative;aspect-ratio:1/1;pointer-events:auto;
   transition:transform .45s var(--e);
 }
+/* a soft pocket of page colour, so the helix passes behind the portrait
+   instead of showing through its faded edges */
+.hshot::before{
+  content:"";position:absolute;inset:-19%;pointer-events:none;
+  background:radial-gradient(closest-side,
+    var(--bg) 54%,
+    color-mix(in srgb,var(--bg) 72%,transparent) 76%,
+    transparent 100%);
+}
 .hshot img{
+  position:relative;z-index:1;
   width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;
   transition:transform .9s var(--e),filter .6s var(--e);
   /* radii stay under 50% so the mask is fully transparent before the box
@@ -236,10 +246,10 @@ html[data-theme="dark"] .hshot:hover img{filter:contrast(1.07) brightness(.95) s
 @media(min-width:1025px){
   .hero .wrap{
     display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,23vw,300px);
-    grid-template-areas:"copy shot";gap:clamp(30px,4vw,60px);align-items:center;
+    grid-template-areas:"copy shot";gap:clamp(30px,4vw,60px);align-items:start;
   }
   .hcopy{grid-area:copy;min-width:0}
-  .hshot{grid-area:shot}
+  .hshot{grid-area:shot;margin-top:clamp(4px,2.2vh,26px)}
 }
 /* on narrow screens it becomes an avatar above the name */
 @media(max-width:1024px){
