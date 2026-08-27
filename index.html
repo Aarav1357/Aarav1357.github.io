@@ -218,35 +218,35 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 
 /* portrait: top left, above the name — the opposite side of the page
    from the helix, so the two never share space */
-/* portrait and name form one lockup, so the photo costs no extra height */
-.hname{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin-bottom:18px}
-.hname h1{margin-bottom:0}
+/* portrait: its own column opposite the name. Natural colour, softly
+   framed, bottom edge feathered so it is not a hard-cut card. */
 .hshot{
-  margin:0;position:relative;aspect-ratio:1/1;flex:none;
-  width:clamp(84px,min(11.5vw,17vh),156px);pointer-events:auto;
-  transition:transform .45s var(--e);
+  margin:0;position:relative;aspect-ratio:1/1;pointer-events:auto;
+  border-radius:var(--r3);overflow:hidden;
+  border:1px solid var(--line);background:var(--panel);
+  box-shadow:var(--sh);
+  transition:transform .45s var(--e),border-color .45s var(--e),box-shadow .5s var(--e);
 }
-/* a soft pocket of page colour behind the faded edges, so whatever sits
-   behind the portrait does not show through it */
-.hshot::before{
-  content:"";position:absolute;inset:-19%;pointer-events:none;
-  background:radial-gradient(closest-side,
-    var(--bg) 54%,
-    color-mix(in srgb,var(--bg) 72%,transparent) 76%,
-    transparent 100%);
-}
+.hshot:hover{border-color:var(--line-2)}
 .hshot img{
-  position:relative;z-index:1;
-  width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;
-  transition:transform .9s var(--e),filter .6s var(--e);
-  /* radii stay under 50% so the mask is fully transparent before the box
-     edge — no rectangle can show, whatever the photo background is */
-  -webkit-mask-image:radial-gradient(48% 48% at 52% 44%,#000 56%,transparent 100%);
-          mask-image:radial-gradient(48% 48% at 52% 44%,#000 56%,transparent 100%);
+  width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block;
+  filter:contrast(1.03) saturate(1.02);
+  transition:transform .9s var(--e);
+  -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 66%,transparent 100%);
 }
-html[data-theme="dark"] .hshot img{filter:url(#duo-dark)}
-html[data-theme="light"] .hshot img{filter:url(#duo-light)}
 .hshot:hover img{transform:scale(1.035)}
+@media(min-width:1025px){
+  .hero .wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,20vw,260px);
+    grid-template-areas:"copy shot";gap:clamp(28px,3.6vw,50px);align-items:center;
+  }
+  .hcopy{grid-area:copy;min-width:0}
+  .hshot{grid-area:shot}
+}
+@media(max-width:1024px){
+  .hshot{width:clamp(112px,30vw,168px);margin-bottom:24px}
+}
 
 /* ══ ABOUT ═══════════════════════════════════════ */
 .two{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(24px,4vw,52px);align-items:start}
@@ -405,7 +405,6 @@ html[data-theme="light"] .tab.on{color:#fff}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:10px;
   justify-content:space-between;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;color:var(--ink-3)}
 
-#duofx{position:absolute;width:0;height:0;overflow:hidden}
 #halo{position:fixed;top:0;left:0;width:360px;height:360px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;
   background:radial-gradient(circle,color-mix(in srgb,var(--fitc) 11%,transparent),transparent 62%);
   transition:opacity .6s var(--e);mix-blend-mode:screen}
@@ -437,6 +436,17 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
           mask-composite:intersect;
 }
 #helix.drag{cursor:grabbing}
+/* on desktop it narrows to the margin beside the content column, so the
+   portrait gets a clear field of its own */
+@media(min-width:1025px){
+  #helix{
+    width:max(200px,calc(50vw - var(--maxw)/2));
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 13%),
+                       linear-gradient(180deg,transparent,#000 10%,#000 100%);
+            mask-image:linear-gradient(90deg,transparent,#000 13%),
+                       linear-gradient(180deg,transparent,#000 10%,#000 100%);
+  }
+}
 /* past the hero it drops right back so body copy always stays legible */
 #helix.past{opacity:.2;pointer-events:none}
 /* let drags reach the helix through the hero's transparent column.
@@ -446,7 +456,7 @@ html[data-theme="light"] #halo{mix-blend-mode:multiply}
 .hero .wrap .tag,.hero .wrap h1,.hero .wrap .roles,.hero .wrap .rot,
 .hero .wrap .cta,.hero .wrap .readout{pointer-events:auto}
 @media(min-width:1025px){
-  .hero h1,.hero .roles,.hero .rot{max-width:min(660px,100%)}
+  .hero h1,.hero .roles,.hero .rot{max-width:100%}
   .hero .cta{width:-moz-fit-content;width:fit-content}
 }
 @media(max-width:1024px){
@@ -503,34 +513,6 @@ body.nosel{-webkit-user-select:none;user-select:none}
 <a class="skip" href="#main">Skip to content</a>
 <div id="halo" aria-hidden="true"></div>
 
-<!-- duotone ramps: DAPI violet in the shadows, FITC green through the
-     midtones, near-white mint in the highlights -->
-<svg id="duofx" aria-hidden="true" focusable="false"><defs>
-  <filter id="duo-dark" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="
-      .2126 .7152 .0722 0 0
-      .2126 .7152 .0722 0 0
-      .2126 .7152 .0722 0 0
-      0 0 0 1 0"/>
-    <feComponentTransfer>
-      <feFuncR type="table" tableValues="0.063 0.275 0.706"/>
-      <feFuncG type="table" tableValues="0.078 0.518 0.851"/>
-      <feFuncB type="table" tableValues="0.243 0.502 0.808"/>
-    </feComponentTransfer>
-  </filter>
-  <filter id="duo-light" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="
-      .2126 .7152 .0722 0 0
-      .2126 .7152 .0722 0 0
-      .2126 .7152 .0722 0 0
-      0 0 0 1 0"/>
-    <feComponentTransfer>
-      <feFuncR type="table" tableValues="0.114 0.294 0.945"/>
-      <feFuncG type="table" tableValues="0.129 0.545 0.984"/>
-      <feFuncB type="table" tableValues="0.345 0.514 0.969"/>
-    </feComponentTransfer>
-  </filter>
-</defs></svg>
 <canvas id="helix" aria-label="Interactive 3D DNA double helix" role="img"></canvas>
 
 <div class="top" id="top">
@@ -570,13 +552,11 @@ body.nosel{-webkit-user-select:none;user-select:none}
 <header class="hero" id="home">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
+    <figure class="hshot" data-tilt3d>
+      <img src="aarav.jpg" alt="Aarav Shah" width="1100" height="1100" decoding="async" />
+    </figure>
     <div class="hcopy">
-    <div class="hname">
-      <figure class="hshot" data-tilt3d>
-        <img src="aarav.jpg" alt="Aarav Shah" width="1100" height="1100" decoding="async" />
-      </figure>
-      <h1><span class="ln"><span>Aarav</span></span><span class="ln"><span class="chan">Shah</span></span></h1>
-    </div>
+    <h1><span class="ln"><span>Aarav</span></span><span class="ln"><span class="chan">Shah</span></span></h1>
     <span class="tag"><i></i> Manipal · B.Tech Biotechnology · Class of 2027</span>
     <p class="roles">Biotechnology Engineer <s>/</s> Computational Biology Enthusiast <s>/</s> AI Researcher</p>
     <div class="rot" aria-live="polite"><span class="k">focus</span><span class="v" id="rot">Antibody Engineering</span><span class="car" aria-hidden="true"></span></div>
