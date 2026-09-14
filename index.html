@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://aarav1357.github.io/" />
 <meta property="og:type" content="profile" />
 <meta property="og:title" content="Aarav Shah — Biotechnology Engineer &amp; Computational Biologist" />
-<meta property="og:description" content="Cloning CAR constructs, engineering nanobodies, and predicting toxicity from structure alone." />
+<meta property="og:description" content="Final-year B.Tech Biotechnology student at Manipal Institute of Technology. Molecular cloning, computational drug discovery and structural bioinformatics." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#06070E" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M10 2c0 7 12 7 12 14s-12 7-12 14' stroke='%2335D6A4' stroke-width='2.6'/%3E%3Cpath d='M22 2c0 7-12 7-12 14s12 7 12 14' stroke='%236C7BFF' stroke-width='2.6'/%3E%3Cpath d='M11.6 8h8.8M10 16h12M11.6 24h8.8' stroke='%23FF5FA2' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E" />
@@ -146,18 +146,14 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 }
 .hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0 0 14px}
 .roles{font-size:clamp(15px,1.6vw,18px);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 13px;margin:0 0 28px}
-.roles s{text-decoration:none;color:var(--fitc);opacity:.6}
 .cta{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:32px}
 .readout{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
   border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--line);max-width:720px;
 }
-.readout.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.readout.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
 .readout .n small{font-size:.5em;font-weight:600;letter-spacing:0;color:var(--fitc);margin-left:9px;white-space:nowrap}
-@media(max-width:640px){
-  .readout,.readout.three{grid-template-columns:1fr 1fr}
-  .readout.three div:nth-child(2){grid-column:1/-1;order:3}
-}
+@media(max-width:560px){.readout,.readout.pair{grid-template-columns:1fr}}
 .readout div{background:color-mix(in srgb,var(--bg) 82%,transparent);padding:15px 16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .readout .n{font-size:clamp(19px,2.4vw,25px);font-weight:700;letter-spacing:-.035em;display:block;line-height:1.15}
 .readout .l{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:5px}
@@ -245,10 +241,10 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 .exp svg{width:17px;height:17px}
 .rbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .62s var(--e)}
 .rec.open .rbody{grid-template-rows:1fr}
-.rbody>i{display:block;overflow:hidden}
+.rbody>i{display:block;overflow:hidden;font-style:normal}
 .rpad{padding:22px 24px 26px;border-top:1px solid var(--line)}
-.split{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:start}
-@media(max-width:860px){.split{grid-template-columns:1fr}.rhead{padding:20px}.rpad{padding:20px}}
+
+@media(max-width:860px){.rhead{padding:20px}.rpad{padding:20px}}
 .bul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px}
 .bul li{position:relative;padding-left:19px;font-size:14.5px;color:var(--ink-2)}
 .bul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--fitc);opacity:.8}
@@ -258,18 +254,6 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 .dl dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
 .dl dd{margin:0;font-size:15.5px;font-weight:600;letter-spacing:-.015em}
 
-/* visuals */
-.viz{display:block;position:relative;border-radius:var(--r2);overflow:hidden;min-height:200px;border:1px solid var(--line);
-  background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--dapi) 9%,transparent),transparent 72%)}
-.viz.tall{min-height:320px}
-.viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.viz .cap{position:absolute;left:11px;bottom:9px;z-index:2;font-family:var(--f-mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
-.bars{display:grid;gap:11px;margin:2px 0 18px}
-.bar .lb{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);margin-bottom:6px}
-.bar .lb b{color:var(--ink);font-weight:500}
-.bar .tr{height:6px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
-.bar .fl{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--fitc),var(--dapi));transition:width 1.3s var(--e)}
-.bar.alt .fl{background:linear-gradient(90deg,var(--cy3),var(--dapi))}
 
 /* ══ SKILLS / INTERESTS ══════════════════════════ */
 .skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -288,10 +272,6 @@ html[data-theme="light"] .i-sun{display:none} html[data-theme="light"] .i-moon{d
 .dash h3{font-size:21px;margin-bottom:4px}
 .dash .org{font-size:13.5px;color:var(--fitc);font-weight:500;margin:0 0 4px}
 .dash .when{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);display:block;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:9px;margin-bottom:16px}
-.kpi{padding:13px;border-radius:var(--r1);background:var(--panel-2);border:1px solid var(--line)}
-.kpi .n{font-size:20px;font-weight:700;letter-spacing:-.03em;display:block;line-height:1.1}
-.kpi .l{font-family:var(--f-mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:5px}
 .dash ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
 .dash li{position:relative;padding-left:18px;font-size:14px;color:var(--ink-2)}
 .dash li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--dapi)}
@@ -383,10 +363,6 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 0 40px;disp
 
 body.nosel{-webkit-user-select:none;user-select:none}
 
-/* draggable molecular canvases */
-.viz canvas.grab{cursor:grab}
-.viz canvas.grab.drag{cursor:grabbing}
-.vizcol{display:grid;gap:12px;align-content:start}
 </style>
 </head>
 <body>
@@ -421,20 +397,19 @@ body.nosel{-webkit-user-select:none;user-select:none}
       <img src="aarav.jpg" alt="Aarav Shah" width="1100" height="1100" decoding="async" />
     </figure>
     <div class="hcopy">
-    <span class="tag">Manipal · B.Tech Biotechnology · Class of 2027</span>
+    <span class="tag">Manipal, Karnataka · B.Tech Biotechnology, 2023&ndash;2027</span>
     <h1>Aarav Shah</h1>
-    <p class="roles">Biotechnology Engineer <s>/</s> Computational Biology Enthusiast <s>/</s> AI Researcher</p>
+    <p class="roles">Final-year biotechnology engineering student working in molecular cloning, computational drug discovery and structural bioinformatics.</p>
     <div class="cta">
-      <a class="btn solid" href="#projects">View research
+      <a class="btn solid" href="#projects">View projects
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn" href="Aarav_Shah_Resume.pdf" download>Download resume
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></a>
       <a class="btn" href="#contact">Contact me</a>
     </div>
-    <div class="readout three">
+    <div class="readout pair">
       <div><span class="n">8.94</span><span class="l">CGPA / 10</span></div>
-      <div><span class="n">AIR 1312<small>93.9%ile</small></span><span class="l">GATE 2026 BT</span></div>
-      <div><span class="n">3</span><span class="l">Research labs</span></div>
+      <div><span class="n">AIR 1312<small>93.9%ile</small></span><span class="l">GATE 2026 · Biotechnology</span></div>
     </div>
     </div>
   </div>
@@ -447,21 +422,21 @@ body.nosel{-webkit-user-select:none;user-select:none}
     <div class="head rv"><h2 class="t"><span class="n">01</span>About</h2></div>
     <div class="two">
       <div class="rv">
-        <p class="lede">I work on both sides of a cancer problem. On one side: cloning a CAR construct, screening colonies, reading a diagnostic digest to see whether an insert really went in. On the other: descriptor spaces, docking grids, predicted complexes and interaction networks. Most of what's interesting in therapeutics right now sits where those two skill sets meet — a computational prediction is only worth what the validation behind it says, and a wet-lab campaign is only as good as the design that chose its targets.</p>
+        <p class="lede">I am a final-year B.Tech Biotechnology student at Manipal Institute of Technology, with a minor in Pharmaceutical Biotechnology. My work covers both wet-lab molecular biology and computational drug discovery. At Reliance Life Sciences I cloned a candidate CAR construct for the gene therapy group&rsquo;s CAR T-cell pipeline, and my current minor project predicts the toxicity of azo dyes and pesticides from chemical structure. From December 2026 I join ACTREC, Tata Memorial Centre, for a six-month dissertation on nanobody design and validation. I am most interested in work where a computational prediction is then tested at the bench.</p>
         <div style="margin-top:26px" class="rv">
-          <div class="tlrow"><span class="y">2023</span><span class="x">Started B.Tech Biotechnology at Manipal Institute of Technology, MAHE.</span></div>
-          <div class="tlrow"><span class="y">2024</span><span class="x">Bio-based CT scanner cooling system wins pre-incubation support from 200 hackathon entries.</span></div>
-          <div class="tlrow"><span class="y">2025</span><span class="x">QC internship at Lincoln Pharmaceuticals; ALKBH6 characterisation; Head of Biotechnology at PRISM; Perplexity Campus Partner.</span></div>
-          <div class="tlrow"><span class="y">2026</span><span class="x">GATE AIR 1312; CAR construct cloned into the gene therapy pipeline at Reliance Life Sciences; QSTR minor project underway.</span></div>
+          <div class="tlrow"><span class="y">2023</span><span class="x">Began B.Tech Biotechnology Engineering at Manipal Institute of Technology, MAHE.</span></div>
+          <div class="tlrow"><span class="y">2024</span><span class="x">Bio-based CT scanner cooling concept selected from 200 hackathon entries for Bio-Incubator pre-incubation support.</span></div>
+          <div class="tlrow"><span class="y">2025</span><span class="x">Quality control internship at Lincoln Pharmaceuticals. ALKBH6 characterisation project. Head of Biotechnology at PRISM. Campus Partner at Perplexity AI.</span></div>
+          <div class="tlrow"><span class="y">2026</span><span class="x">GATE Biotechnology AIR 1312. CAR construct cloned at Reliance Life Sciences. QSTR minor project began.</span></div>
           <div class="tlrow"><span class="y">2027</span><span class="x"><b class="up">Upcoming</b>Six-month nanobody dissertation at ACTREC, Tata Memorial Centre. Graduation.</span></div>
         </div>
       </div>
       <div class="cardset rv">
         <div class="mini"><span class="k">Degree</span><span class="v">B.Tech Biotechnology Engineering</span><span class="s">Minor in Pharmaceutical Biotechnology</span></div>
-        <div class="mini"><span class="k">Institute</span><span class="v">Manipal Institute of Technology</span><span class="s">Manipal Academy of Higher Education · 2023–2027</span></div>
-        <div class="mini"><span class="k">Standing</span><span class="v">CGPA 8.94 / 10</span><span class="s">Achievers Scholarship — top 5 of the top decile</span></div>
+        <div class="mini"><span class="k">Institute</span><span class="v">Manipal Institute of Technology</span><span class="s">Manipal Academy of Higher Education · 2023&ndash;2027</span></div>
+        <div class="mini"><span class="k">Standing</span><span class="v">CGPA 8.94 / 10</span><span class="s">Achievers Scholarship, 2024&ndash;25</span></div>
         <div class="mini"><span class="k">Languages</span>
-          <div class="lang"><span>English — fluent</span><span>Hindi — fluent</span><span>Gujarati — native</span><span>Marathi — conversational</span><span>Japanese — JLPT N4</span></div>
+          <div class="lang"><span>English (fluent)</span><span>Hindi (fluent)</span><span>Gujarati (native)</span><span>Marathi (conversational)</span><span>Japanese (JLPT N4)</span></div>
         </div>
       </div>
     </div>
@@ -473,101 +448,50 @@ body.nosel{-webkit-user-select:none;user-select:none}
   <div class="wrap">
     <div class="head rv"><h2 class="t"><span class="n">02</span>Experience</h2></div>
     <div class="stack">
-
-      <!-- ACTREC -->
       <article class="rec rv" data-rec>
         <button class="rhead" aria-expanded="false" aria-controls="r-actrec">
           <span class="rmeta">
-            <span class="rtop"><span class="h3" role="heading" aria-level="3">ACTREC — Tata Memorial Centre</span><span class="pill next">Dec 2026 – Jun 2027</span></span>
+            <span class="rtop"><span class="h3" role="heading" aria-level="3">ACTREC, Tata Memorial Centre</span><span class="pill next">Dec 2026 – Jun 2027</span></span>
             <span class="rsub">Incoming Dissertation Researcher · Laboratory of Dr. Shivani Sachdev</span>
-            <span class="rline">The R&amp;D wing of India's largest cancer institute · Navi Mumbai</span>
+            <span class="rline">R&amp;D wing of Tata Memorial Centre · Navi Mumbai</span>
             <span class="tagset"><span class="tg">Nanobody engineering</span><span class="tg">Computational protein design</span><span class="tg">Structural biology</span><span class="tg">GPCR pharmacology</span><span class="tg">Experimental validation</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
-        <div class="rbody" id="r-actrec"><i><div class="rpad"><div class="split">
-          <div>
-            <ul class="bul">
-              <li>Selected competitively for a <b>six-month final-year dissertation on nanobodies</b> — single-domain antibody fragments a tenth the size of a conventional antibody, small enough to reach binding sites larger ones cannot.</li>
-              <li>Planned work pairs computational design with wet-lab validation: predicting nanobody–target complexes, then expressing and testing the shortlisted binders experimentally.</li>
-              <li>Building capability ahead of joining — nanobody expression and purification, GPCR pharmacology, and structural visualisation in PyMOL and ChimeraX — so experimental work can start on day one.</li>
-            </ul>
-            <dl class="dl">
-              <div><dt>Duration</dt><dd>6 months</dd></div>
-              <div><dt>Scale advantage</dt><dd>~1/10 size</dd></div>
-              <div><dt>Approach</dt><dd>Dry → wet</dd></div>
-            </dl>
-          </div>
-          <span class="viz"><canvas data-viz="nanobody"></canvas><span class="cap">Drag to rotate · single-domain fold</span></span>
-        </div></div></i></div>
+        <div class="rbody" id="r-actrec"><i><div class="rpad">
+          <ul class="bul"><li>Selected for a six-month final-year dissertation on nanobodies: single-domain antibody fragments about one tenth the size of a conventional antibody.</li><li>The work pairs computational design with wet-lab validation, predicting nanobody&ndash;target complexes and then expressing and testing the shortlisted binders.</li><li>Preparing ahead of joining in nanobody expression and purification, GPCR pharmacology, and structural visualisation in PyMOL and ChimeraX.</li></ul>
+        </div></i></div>
       </article>
 
-      <!-- RELIANCE -->
       <article class="rec rv" data-rec>
         <button class="rhead" aria-expanded="false" aria-controls="r-rel">
           <span class="rmeta">
             <span class="rtop"><span class="h3" role="heading" aria-level="3">Reliance Life Sciences</span><span class="pill now">May – Jul 2026</span></span>
             <span class="rsub">Research Intern · Gene Therapy Group</span>
-            <span class="rline">Guided by Dr. Subhanki Dhar and Dr. Rajesh Kolli (Head, R&amp;D) · Navi Mumbai</span>
+            <span class="rline">Guided by Dr. Subhanki Dhar and Dr. Rajesh Kolli, Head of R&amp;D · Navi Mumbai</span>
             <span class="tagset"><span class="tg">CAR construct</span><span class="tg">Gibson Assembly</span><span class="tg">High-fidelity PCR</span><span class="tg">Colony screening</span><span class="tg">Diagnostic digestion</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
         <div class="rbody" id="r-rel"><i><div class="rpad">
-          <div class="split">
-            <div>
-              <ul class="bul">
-                <li>Cloned and generated a candidate <b>chimeric antigen receptor construct</b> — the engineered gene that redirects a patient's own T-cells against cancer — delivering a validated plasmid into the group's CAR T-cell pipeline.</li>
-                <li>Amplified the receptor's two coding segments (<b>~828 bp</b> and <b>~1,553 bp</b>) in 50 µL high-fidelity PCR, using proofreading rather than standard polymerase because one base error invalidates a therapeutic clone. Both amplified at expected size first time.</li>
-                <li>Purified products on MinElute silica columns to strip primers, enzyme and salts that inhibit assembly, confirming fragment identity against a 1 kb ladder on 1% agarose before committing them to the reaction.</li>
-                <li>Linearised the vector by double restriction digestion and joined backbone and inserts in a single <b>Gibson Assembly</b> reaction — chosen because it stitches fragments isothermally, independent of restriction sites — then transformed into <i>E. coli</i>.</li>
-                <li>Screened <b>10 colonies</b> by colony PCR against positive, negative and no-template controls to separate true recombinants from background growth, narrowing to <b>2</b> with the expected amplicon profile.</li>
-                <li>Confirmed both clones by diagnostic digestion, resolving <b>2,312 + 6,108 bp</b> against the <b>1,478 + 6,108 bp</b> empty-vector control — the size shift verifying insert incorporation and clearing the construct for sequencing.</li>
-              </ul>
-              <dl class="dl">
-                <div><dt>Insert A</dt><dd>~828 bp</dd></div>
-                <div><dt>Insert B</dt><dd>~1,553 bp</dd></div>
-                <div><dt>Colonies screened</dt><dd>10 → 2</dd></div>
-                <div><dt>Assembly</dt><dd>One-step</dd></div>
-            </dl>
-            </div>
-            <div class="vizcol">
-              <span class="viz" style="min-height:252px"><canvas data-viz="plasmid"></canvas><span class="cap">Drag to rotate · construct map, schematic</span></span>
-              <span class="viz tall"><canvas data-viz="gel"></canvas><span class="cap">Diagnostic digest · 1% agarose</span></span>
-            </div>
-          </div>
+          <dl class="dl"><div><dt>Insert A</dt><dd>~828 bp</dd></div><div><dt>Insert B</dt><dd>~1,553 bp</dd></div><div><dt>Colonies screened</dt><dd>10 &rarr; 2</dd></div></dl><ul class="bul"><li>Cloned a candidate chimeric antigen receptor (CAR) construct and delivered a validated plasmid to the group&rsquo;s CAR T-cell pipeline.</li><li>Amplified the receptor&rsquo;s two coding segments, ~828 bp and ~1,553 bp, by 50 &micro;L high-fidelity PCR. Both amplified at the expected size on the first attempt.</li><li>Purified the products on MinElute silica columns and confirmed fragment identity against a 1 kb ladder on 1% agarose.</li><li>Linearised the vector by double restriction digestion, joined backbone and inserts in a single Gibson Assembly reaction, and transformed into <i>E. coli</i>.</li><li>Screened 10 colonies by colony PCR against positive, negative and no-template controls, narrowing the field to 2 with the expected amplicon profile.</li><li>Confirmed both clones by miniprep and diagnostic digestion, resolving 2,312 + 6,108 bp against the 1,478 + 6,108 bp empty-vector control, and cleared the construct for sequencing.</li></ul>
         </div></i></div>
       </article>
 
-      <!-- LINCOLN -->
       <article class="rec rv" data-rec>
         <button class="rhead" aria-expanded="false" aria-controls="r-lin">
           <span class="rmeta">
             <span class="rtop"><span class="h3" role="heading" aria-level="3">Lincoln Pharmaceuticals</span><span class="pill past">Jun – Jul 2025</span></span>
             <span class="rsub">Quality Control Intern · Microbiology and Analytical QC</span>
-            <span class="rline">Sterility, endotoxin and assay testing — the checks a batch has to clear before it ships · Ahmedabad</span>
+            <span class="rline">WHO-cGMP and ISO 9001:2015 certified formulation manufacturer · Ahmedabad</span>
             <span class="tagset"><span class="tg">Microbial Limit Testing</span><span class="tg">Bacterial Endotoxin Testing</span><span class="tg">HPLC</span><span class="tg">UV-Vis / IR</span><span class="tg">GLP documentation</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
-        <div class="rbody" id="r-lin"><i><div class="rpad"><div class="split">
-          <div>
-            <ul class="bul">
-              <li>Prepared SCDM and SCDA growth media under aseptic conditions and ran <b>Microbial Limit Testing</b> on finished formulation samples — the test that determines whether a batch is released or rejected — logging and cross-verifying every result with the analyst team.</li>
-              <li>Carried out <b>Bacterial Endotoxin Testing</b> for cell-wall toxins that survive sterilisation and cause fever when injected, under GLP documentation practice so results stayed traceable and audit-ready.</li>
-              <li>Tested purified water and Water-for-Injection against pharmacopoeial specification — water being the raw material whose contamination affects every batch made from it.</li>
-              <li>Used UV-Vis and IR spectrophotometry, HPLC and dissolution testing to confirm identity, purity and release rate.</li>
-            </ul>
-            <dl class="dl">
-              <div><dt>Standard</dt><dd>WHO-cGMP</dd></div>
-              <div><dt>Practice</dt><dd>GLP documented</dd></div>
-              <div><dt>Export markets</dt><dd>60+ countries</dd></div>
-            </dl>
-          </div>
-          <span class="viz"><canvas data-viz="hplc"></canvas><span class="cap">Chromatogram · purity check</span></span>
-        </div></div></i></div>
+        <div class="rbody" id="r-lin"><i><div class="rpad">
+          <dl class="dl"><div><dt>Standard</dt><dd>WHO-cGMP</dd></div><div><dt>Export markets</dt><dd>60+ countries</dd></div></dl><ul class="bul"><li>Prepared SCDM and SCDA growth media under aseptic conditions and ran Microbial Limit Testing on finished formulation samples, checking microbial counts against pharmacopoeial limits.</li><li>Carried out Bacterial Endotoxin Testing under GLP documentation practice, keeping results traceable and audit-ready.</li><li>Tested purified water and Water-for-Injection against pharmacopoeial specifications.</li><li>Used UV-Vis and IR spectrophotometry, HPLC and dissolution testing to confirm identity, purity and release rate.</li></ul>
+        </div></i></div>
       </article>
-
     </div>
   </div>
 </section>
@@ -577,108 +501,50 @@ body.nosel{-webkit-user-select:none;user-select:none}
   <div class="wrap">
     <div class="head rv"><h2 class="t"><span class="n">03</span>Academic Projects</h2></div>
     <div class="stack">
-
-      <!-- QSTR -->
       <article class="rec rv" data-rec>
         <button class="rhead" aria-expanded="false" aria-controls="p-qstr">
           <span class="rmeta">
             <span class="rtop"><span class="h3" role="heading" aria-level="3">Network Toxicology and QSTR Analysis of Environmental Pollutants</span><span class="pill now">Jan 2026 – present</span></span>
             <span class="rsub">Minor project under Dr. S. Balaji, Dept. of Biotechnology</span>
-            <span class="rline">Predicting the toxicity of azo dyes and pesticides from chemical structure alone, and identifying the proteins they act on</span>
+            <span class="rline">Predicting the toxicity of azo dyes and pesticides from chemical structure, and identifying the proteins they act on</span>
             <span class="tagset"><span class="tg">QSAR / QSTR</span><span class="tg">Cheminformatics</span><span class="tg">Cytoscape</span><span class="tg">Machine learning</span><span class="tg">ADMET</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
-        <div class="rbody" id="p-qstr"><i><div class="rpad"><div class="split">
-          <div>
-            <dl class="dl">
-              <div><dt>Pollutants curated</dt><dd>98</dd></div>
-              <div><dt>Textile azo dyes</dt><dd>49</dd></div>
-              <div><dt>Descriptor pool</dt><dd>1042</dd></div>
-              <div><dt>Variance in PC1+PC2</dt><dd>61.4%</dd></div>
-            </dl>
-            <ul class="bul">
-              <li>Reviewed QSTR and QSAR literature from 2018 onward on azo dye toxicity to establish which descriptor families are most predictive for this endpoint — so selection was driven by published evidence rather than by whatever the software happened to output.</li>
-              <li>Curated <b>98 pollutants</b> — 49 textile azo dyes plus carbamate and organophosphate pesticides — standardising SMILES and removing duplicates that silently inflate model accuracy, then mapped each class to its targets from CTD, ChEMBL and TTD.</li>
-              <li>Generated 1D, 2D and 3D descriptors in RDKit, DRAGON and PaDEL, then trimmed the azo dye pool from 1,042 by removing majority-zero and near-constant columns that make a model fit noise. PCA and VIP analysis in Python and KNIME placed <b>61.4% of variance in two components</b>.</li>
-              <li>Constructed a compound–target interaction network in Cytoscape and identified the hub nodes — the proteins hit by the largest number of pollutants — prioritising them as the most informative docking targets.</li>
-              <li>Ran ADMET profiling including human hepatotoxicity probability, sorting compounds into low, moderate and high risk bands to give the chemistry a directly interpretable safety readout.</li>
-              <li><b>Ongoing:</b> finalising the toxicity endpoint and running the docking stage on a self-configured AutoDock Vina, Open Babel, Meeko and ChimeraX pipeline built natively for Apple Silicon. Targeting a validated model (R² ≥ 0.7) and a publication.</li>
-            </ul>
-            <div class="tagset"><span class="tg">RDKit</span><span class="tg">DRAGON</span><span class="tg">PaDEL</span><span class="tg">KNIME</span><span class="tg">scikit-learn</span><span class="tg">PCA / PLS / VIP</span><span class="tg">AutoDock Vina</span><span class="tg">Meeko</span></div>
-          </div>
-          <span class="viz"><canvas data-viz="network"></canvas><span class="cap">Compound–target network · hubs</span></span>
-        </div></div></i></div>
+        <div class="rbody" id="p-qstr"><i><div class="rpad">
+          <dl class="dl"><div><dt>Pollutants curated</dt><dd>98</dd></div><div><dt>Textile azo dyes</dt><dd>49</dd></div><div><dt>Descriptor pool</dt><dd>1,042</dd></div><div><dt>Variance in PC1+PC2</dt><dd>61.4%</dd></div></dl><ul class="bul"><li>Reviewed QSTR and QSAR literature from 2018 onward on azo dye toxicity to establish which descriptor families are most predictive for this endpoint.</li><li>Curated 98 pollutants: 49 textile azo dyes plus carbamate and organophosphate pesticides. Standardised SMILES, removed duplicates, and mapped each class to its targets from CTD, ChEMBL and TTD.</li><li>Generated 1D, 2D and 3D descriptors in RDKit, DRAGON and PaDEL, then trimmed the azo dye pool from 1,042 by removing majority-zero and near-constant columns. PCA and VIP analysis in Python and KNIME placed 61.4% of variance in two components.</li><li>Built a compound&ndash;target interaction network in Cytoscape and identified the hub proteins targeted by the largest number of pollutants, prioritising them for docking.</li><li>Ran ADMET profiling, including human hepatotoxicity probability, and sorted the compounds into low, moderate and high risk bands.</li><li><b>Ongoing:</b> finalising the toxicity endpoint and running the docking stage on a self-configured AutoDock Vina, Open Babel, Meeko and ChimeraX pipeline built for Apple Silicon. Target is a validated model (R&sup2; &ge; 0.7) and a publication.</li></ul><div class="tagset"><span class="tg">RDKit</span><span class="tg">DRAGON</span><span class="tg">PaDEL</span><span class="tg">KNIME</span><span class="tg">scikit-learn</span><span class="tg">PCA / PLS / VIP</span><span class="tg">AutoDock Vina</span><span class="tg">Meeko</span></div>
+        </div></i></div>
       </article>
 
-      <!-- ALKBH6 -->
       <article class="rec rv" data-rec>
         <button class="rhead" aria-expanded="false" aria-controls="p-alk">
           <span class="rmeta">
             <span class="rtop"><span class="h3" role="heading" aria-level="3">Computational Characterisation of Human ALKBH6 as a Candidate Cancer Drug Target</span><span class="pill past">Nov 2025</span></span>
             <span class="rsub">Bioinformatics Laboratory mini project · team of five</span>
-            <span class="rline">Structure, stability, evolution and druggability of a nucleotide-repair enzyme whose amplification is linked to pancreatic and endometrial cancer</span>
+            <span class="rline">Structure, stability, evolution and druggability of a nucleotide-repair enzyme whose amplification is associated with pancreatic and endometrial cancer</span>
             <span class="tagset"><span class="tg">Structural bioinformatics</span><span class="tg">Molecular docking</span><span class="tg">Phylogenetics</span><span class="tg">Druggability</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
-        <div class="rbody" id="p-alk"><i><div class="rpad"><div class="split">
-          <div>
-            <dl class="dl">
-              <div><dt>Chain length</dt><dd>238 aa</dd></div>
-              <div><dt>Mass</dt><dd>26.5 kDa</dd></div>
-              <div><dt>Isoelectric point</dt><dd>pI 8.90</dd></div>
-              <div><dt>Top pocket</dt><dd>227 Å³</dd></div>
-            </dl>
-            <ul class="bul">
-              <li>Cross-checked sequence, structure, interaction and disease evidence across UniProt, PDB (<b>7VJV</b>), STRING, DisGeNET and the Rat Genome Database rather than trusting any single source.</li>
-              <li>BLAST returned 100 significant alignments — to 1 × 10⁻¹⁶⁹, <b>98.3% identity</b> to the mouse homolog — all carrying the 2OG-Fe(II)-Oxy catalytic domain, evidence that the active site is under strong selective constraint.</li>
-              <li>ProtParam profile: 238 aa, 26.5 kDa, pI 8.90, GRAVY −0.365, aliphatic index 90.13, instability index 59.53 — small, soluble and compact but predicted unstable, which constrains how it would need to be expressed.</li>
-              <li>Reconstructed phylogeny across 8 taxa in MEGA12 by both Maximum Likelihood (JTT) and Neighbor-Joining with 100 bootstrap replicates, so mammalian clustering could be trusted as signal rather than an artefact of one algorithm.</li>
-              <li>Predicted binding cavities and docked the native co-substrate in CB-Dock2: α-ketoglutarate bound the largest pocket at <b>−5.7 kcal/mol</b> against −4.3 for TRS, confirming α-KG dependence.</li>
-              <li>Diagnosed why blind docking of the crystallographic Mn²⁺ ion failed — Vina scoring functions are not parameterised for free metal coordination — and reported it as a methodological limitation rather than a negative result.</li>
-            </ul>
-            <div class="bars" data-bars>
-              <div class="bar"><span class="lb"><b>α-ketoglutarate — pocket C1</b><span>−5.7 kcal/mol</span></span><span class="tr"><span class="fl" data-w="100"></span></span></div>
-              <div class="bar alt"><span class="lb"><b>TRS</b><span>−4.3 kcal/mol</span></span><span class="tr"><span class="fl" data-w="75"></span></span></div>
-            </div>
-          </div>
-          <div class="vizcol">
-            <span class="viz"><canvas data-viz="nanobody"></canvas><span class="cap">Drag to rotate · 2OG-Fe(II)-Oxy fold</span></span>
-            <span class="viz" style="min-height:250px"><canvas data-viz="helix"></canvas><span class="cap">Drag to rotate · dsDNA substrate, base flipped out</span></span>
-          </div>
-        </div></div></i></div>
+        <div class="rbody" id="p-alk"><i><div class="rpad">
+          <dl class="dl"><div><dt>Chain length</dt><dd>238 aa</dd></div><div><dt>Mass</dt><dd>26.5 kDa</dd></div><div><dt>Isoelectric point</dt><dd>pI 8.90</dd></div><div><dt>Top pocket</dt><dd>227 &Aring;&sup3;</dd></div></dl><ul class="bul"><li>Cross-checked sequence, structure, interaction and disease evidence across UniProt, PDB (<b>7VJV</b>), STRING, DisGeNET and the Rat Genome Database.</li><li>BLAST returned 100 significant alignments, to 1 &times; 10&#8315;&#185;&#8310;&#8313; and <b>98.3% identity</b> to the mouse homolog, all carrying the 2OG-Fe(II)-Oxy catalytic domain.</li><li>ProtParam profile: 238 aa, 26.5 kDa, pI 8.90, GRAVY &minus;0.365, aliphatic index 90.13, instability index 59.53. Small, soluble and compact, but predicted unstable, which constrains how it would need to be expressed.</li><li>Reconstructed phylogeny across 8 taxa in MEGA12 by both Maximum Likelihood (JTT) and Neighbor-Joining with 100 bootstrap replicates.</li><li>Predicted binding cavities and docked the native co-substrate in CB-Dock2. &alpha;-ketoglutarate bound the largest pocket, 227 &Aring;&sup3;, at <b>&minus;5.7 kcal/mol</b> against &minus;4.3 for TRS, confirming &alpha;-KG dependence.</li><li>Identified why blind docking of the crystallographic Mn&sup2;&#8314; ion failed: Vina scoring functions are not parameterised for free metal coordination. Reported as a methodological limitation.</li></ul>
+        </div></i></div>
       </article>
 
-      <!-- COOLING -->
       <article class="rec rv" data-rec>
         <button class="rhead" aria-expanded="false" aria-controls="p-cool">
           <span class="rmeta">
             <span class="rtop"><span class="h3" role="heading" aria-level="3">Bio-Based Sustainable Cooling System for CT Scanners</span><span class="pill past">2024</span></span>
             <span class="rsub">Manipal Bio-Incubator Hackathon · team of five</span>
-            <span class="rline">Replacing petroleum-derived CT coolants with a biodegradable alternative, and removing the HVAC and chiller dependence of existing systems</span>
+            <span class="rline">Replacing petroleum-derived CT scanner coolants with a biodegradable alternative, and removing the HVAC and chiller dependence of existing systems</span>
             <span class="tagset"><span class="tg">Biomedical engineering</span><span class="tg">Biomimicry</span><span class="tg">Green chemistry</span><span class="tg">Thermal design</span></span>
           </span>
           <span class="exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
-        <div class="rbody" id="p-cool"><i><div class="rpad"><div class="split">
-          <div>
-            <dl class="dl">
-              <div><dt>Selected from</dt><dd>200 entries</dd></div>
-              <div><dt>Outcome</dt><dd>Pre-incubation</dd></div>
-              <div><dt>Coolant</dt><dd>Bio-based PAGs</dd></div>
-            </dl>
-            <ul class="bul">
-              <li>Benchmarked the incumbents first — noisy HVAC-dependent air cooling, and water cooling that needs external chillers and constant water-quality maintenance — to establish where a replacement could realistically win rather than assuming one was needed.</li>
-              <li>Selected bio-based polyalkylene glycols on thermal conductivity, water solubility, oxidative stability and biodegradability, sourcing monomers from fermentation of sugarcane, corn and waste cooking oil rather than petroleum, so the sustainability claim held at the raw-material stage and not only at disposal.</li>
-              <li>Designed a closed loop around an insulated double-walled steel reservoir, in-line filtration, medical-grade silicone tubing and a centrifugal pump whose variable speed drive matches flow to real-time load — and modelled the heat exchanger on <b>leaf venation</b>, a biodegradable microchannel mesh that raises passive heat transfer without extra pump energy.</li>
-              <li>Specified integration down to tubing along the X-ray tube and power supply, pump and reservoir in a low-vibration compartment, and sensors at critical heat zones, so cooling could be retrofitted without degrading imaging.</li>
-            </ul>
-          </div>
-          <span class="viz"><canvas data-viz="leaf"></canvas><span class="cap">Venation heat exchanger · flow</span></span>
-        </div></div></i></div>
+        <div class="rbody" id="p-cool"><i><div class="rpad">
+          <dl class="dl"><div><dt>Selected from</dt><dd>200 entries</dd></div><div><dt>Outcome</dt><dd>Pre-incubation</dd></div><div><dt>Coolant</dt><dd>Bio-based PAGs</dd></div></dl><ul class="bul"><li>Benchmarked the existing systems first: HVAC-dependent air cooling, and water cooling that requires external chillers and constant water-quality maintenance.</li><li>Selected bio-based polyalkylene glycols on thermal conductivity, water solubility, oxidative stability and biodegradability, with monomers sourced from the fermentation of sugarcane, corn and waste cooking oil.</li><li>Designed a closed loop around an insulated double-walled steel reservoir, in-line filtration, medical-grade silicone tubing and a variable-speed centrifugal pump, with the heat exchanger modelled on <b>leaf venation</b>.</li><li>Specified integration down to tubing along the X-ray tube and power supply, pump and reservoir in a low-vibration compartment, and sensors at critical heat zones, so cooling could be retrofitted without degrading imaging.</li><li>Secured pre-incubation support from the evaluation panel.</li></ul>
+        </div></i></div>
       </article>
-
     </div>
   </div>
 </section>
@@ -693,11 +559,11 @@ body.nosel{-webkit-user-select:none;user-select:none}
         <div class="tagset"><span class="tg">Molecular cloning</span><span class="tg">Gibson Assembly</span><span class="tg">High-fidelity PCR</span><span class="tg">Colony PCR</span><span class="tg">Restriction digestion</span><span class="tg">Agarose gel electrophoresis</span><span class="tg">Bacterial transformation</span><span class="tg">Plasmid miniprep</span><span class="tg">Aseptic technique</span><span class="tg">HPLC</span><span class="tg">UV-Vis / IR</span></div>
       </div>
       <div class="sk rv">
-        <h3>Programming &amp; data</h3>
+        <h3>Programming and data</h3>
         <div class="tagset"><span class="tg">Python</span><span class="tg">Biopython</span><span class="tg">scikit-learn</span><span class="tg">RDKit</span><span class="tg">pandas</span><span class="tg">matplotlib</span><span class="tg">KNIME</span><span class="tg">PCA / PLS</span><span class="tg">VIP analysis</span></div>
       </div>
       <div class="sk rv">
-        <h3>Structural &amp; computational</h3>
+        <h3>Structural and computational</h3>
         <div class="tagset"><span class="tg">PyMOL</span><span class="tg">ChimeraX</span><span class="tg">AlphaFold2 / ColabFold</span><span class="tg">SWISS-MODEL</span><span class="tg">AutoDock Vina</span><span class="tg">CB-Dock2</span><span class="tg">Open Babel</span><span class="tg">Meeko</span><span class="tg">MEGA</span><span class="tg">Cytoscape</span><span class="tg">PaDEL</span><span class="tg">DRAGON</span><span class="tg">ProtParam</span><span class="tg">BLAST</span></div>
       </div>
       <div class="sk rv">
@@ -717,32 +583,13 @@ body.nosel{-webkit-user-select:none;user-select:none}
         <h3>Head of Biotechnology</h3>
         <p class="org">PRISM Student Club · Manipal Institute of Technology</p>
         <span class="when">2025 – Present</span>
-        <div class="kpis">
-          <div class="kpi"><span class="n">20+</span><span class="l">Applicants interviewed</span></div>
-          <div class="kpi"><span class="n">3</span><span class="l">Disciplines recruited</span></div>
-          <div class="kpi"><span class="n">Biotech×AI</span><span class="l">Vertical charter</span></div>
-        </div>
-        <ul>
-          <li>Lead the biotechnology vertical of an interdisciplinary student research club, reporting to the club president and faculty mentor from the School of Computer Engineering.</li>
-          <li>Interviewed over 20 applicants across biotechnology, computer science and engineering, assessing technical grounding and project fit over year of study so they could contribute to live projects immediately.</li>
-          <li>Organised technical sessions on applications of AI in healthcare and sustainability.</li>
-          <li>Mentored junior students on shaping early-stage research ideas into structured biotech–AI projects.</li>
-        </ul>
+        <ul><li>Lead the biotechnology vertical of an interdisciplinary student research club, reporting to the club president and a faculty mentor from the School of Computer Engineering.</li><li>Interviewed over 20 applicants across biotechnology, computer science and engineering to build the vertical&rsquo;s intake, assessing technical grounding and project fit.</li><li>Organised technical sessions on applications of AI in healthcare and sustainability.</li><li>Mentor junior students on developing early-stage research ideas into structured biotechnology and AI projects.</li></ul>
       </div>
       <div class="dash rv">
         <h3>Campus Partner</h3>
         <p class="org">Perplexity AI · Comet AI Browser</p>
         <span class="when">Aug – Dec 2025</span>
-        <div class="kpis">
-          <div class="kpi"><span class="n">Comet</span><span class="l">Agentic browser</span></div>
-          <div class="kpi"><span class="n">Live demos</span><span class="l">Real coursework</span></div>
-          <div class="kpi"><span class="n">Feedback</span><span class="l">Feature priority</span></div>
-        </div>
-        <ul>
-          <li>Selected as campus representative for Comet, Perplexity's agentic AI browser, responsible for introducing it to the student research community and showing how multi-hour literature searches compress into minutes.</li>
-          <li>Ran live demonstrations built around real coursework and research tasks rather than generic examples, so students saw the tool applied to the papers actually in front of them.</li>
-          <li>Collected recurring failure points from student use — where the browser broke down in genuine academic workflows — and sent consolidated feedback contributing user evidence to feature prioritisation.</li>
-        </ul>
+        <ul><li>Selected as campus representative for Comet, Perplexity&rsquo;s agentic AI browser, and introduced it to the student research community.</li><li>Ran live demonstrations built around real coursework and research tasks.</li><li>Collected recurring failure points from student use and sent consolidated feedback to the Perplexity team.</li></ul>
       </div>
     </div>
   </div>
@@ -756,17 +603,17 @@ body.nosel{-webkit-user-select:none;user-select:none}
       <div class="aw rv">
         <span class="n">AIR 1312</span>
         <span class="l">GATE 2026 · Biotechnology</span>
-        <p>93.9th percentile in the national postgraduate entrance exam run by the IITs and IISc. Qualifies for direct MS/M.Tech admission consideration.</p>
+        <p>93.9th percentile in the national postgraduate entrance exam run by the IITs and IISc. Qualifies for direct MS and M.Tech admission consideration.</p>
       </div>
       <div class="aw rv">
         <span class="n">Top 5</span>
         <span class="l">Achievers Scholarship · MAHE</span>
-        <p>Awarded on academic merit to the top five students within the top 10% of the batch, 2024–25.</p>
+        <p>Awarded on academic merit to the top 5 students in the top 10% of the batch, 2024&ndash;25.</p>
       </div>
       <div class="aw rv">
         <span class="n">1 of 200</span>
-        <span class="l">Govt. of Karnataka · Bio-Incubator</span>
-        <p>Pre-incubation support granted for the bio-based sustainable cooling concept, selected from 200 hackathon entries.</p>
+        <span class="l">Government of Karnataka · Manipal Bio-Incubator</span>
+        <p>Pre-incubation support for the bio-based sustainable cooling concept, selected from 200 hackathon entries.</p>
       </div>
     </div>
   </div>
@@ -777,10 +624,10 @@ body.nosel{-webkit-user-select:none;user-select:none}
   <div class="wrap">
     <div class="head rv"><h2 class="t"><span class="n">07</span>Certifications</h2></div>
     <div class="certs rv">
-        <article class="cert"><span class="is">Johns Hopkins University · Coursera</span><h3>Cancer Biology Specialization</h3><p>Tumour initiation, progression and the molecular basis of malignancy.</p><span class="cid">May 2026 · Q2H9PT9B45UI</span></article>
-        <article class="cert"><span class="is">University of Manchester · Coursera</span><h3>Industrial Biotechnology</h3><p>Bioprocessing and the translation of biology into manufacturable product.</p><span class="cid">May 2026 · 35X9JE1O67E1</span></article>
-        <article class="cert"><span class="is">IBM · Coursera</span><h3>Machine Learning Introduction for Everyone</h3><p>Core supervised and unsupervised methods and how models are evaluated.</p><span class="cid">May 2026 · KMSNKJOZDBGJ</span></article>
-        <article class="cert"><span class="is">Google</span><h3>AI Fundamentals</h3><p>Foundational AI concepts and responsible application of modern models.</p><span class="cid">May 2026 · A5YELIWCFBRA</span></article>
+      <article class="cert"><span class="is">Johns Hopkins University · Coursera</span><h3>Cancer Biology Specialization</h3><p>Tumour initiation and progression, and the molecular basis of malignancy.</p><span class="cid">May 2026 · Q2H9PT9B45UI</span></article>
+      <article class="cert"><span class="is">University of Manchester · Coursera</span><h3>Industrial Biotechnology</h3><p>Bioprocessing and the manufacture of biological products.</p><span class="cid">May 2026 · 35X9JE1O67E1</span></article>
+      <article class="cert"><span class="is">IBM · Coursera</span><h3>Machine Learning Introduction for Everyone</h3><p>Supervised and unsupervised methods, and how models are evaluated.</p><span class="cid">May 2026 · KMSNKJOZDBGJ</span></article>
+      <article class="cert"><span class="is">Google</span><h3>AI Fundamentals</h3><p>Core AI concepts and the responsible use of current models.</p><span class="cid">May 2026 · A5YELIWCFBRA</span></article>
     </div>
   </div>
 </section>
@@ -798,7 +645,7 @@ body.nosel{-webkit-user-select:none;user-select:none}
   <div class="wrap">
     <div class="head rv"><h2 class="t"><span class="n">09</span>Contact</h2></div>
     <div class="card rv">
-      <p class="lede">Open to research collaborations, graduate positions and anything sitting between molecular biology, computation and AI. Based in Manipal, Karnataka.</p>
+      <p class="lede">Open to research collaborations and graduate positions in molecular biology, computational biology and computer-aided drug discovery. Based in Manipal, Karnataka.</p>
       <div class="links">
         <a class="btn solid" href="mailto:aaravcshah@gmail.com">aaravcshah@gmail.com
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 13l9-5.5M4 5.5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z"/></svg></a>
@@ -809,7 +656,7 @@ body.nosel{-webkit-user-select:none;user-select:none}
       </div>
     </div>
     <footer>
-      <span>Aarav Shah — Biotechnology Engineer &amp; Computational Biologist</span>
+      <span>Aarav Shah · Biotechnology Engineering, Manipal Institute of Technology</span>
       <span>Manipal, Karnataka · <span id="yr"></span></span>
     </footer>
   </div>
@@ -910,20 +757,11 @@ var spy=new IntersectionObserver(function(es){es.forEach(function(e){
 ["home","about","experience","projects","skills","leadership","awards","certs","interests","contact"]
   .forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});
 
-/* bars */
-var bio=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(!e.isIntersecting)return;
-  $$(".fl",e.target).forEach(function(f){f.style.width=f.dataset.w+"%";});
-  bio.unobserve(e.target);
-});},{threshold:.3});
-$$("[data-bars]").forEach(function(b){bio.observe(b);});
-
 /* expandable records */
 $$("[data-rec] .rhead").forEach(function(b){
   b.addEventListener("click",function(){
     var r=b.closest("[data-rec]"),o=r.classList.toggle("open");
     b.setAttribute("aria-expanded",o?"true":"false");
-    if(o)setTimeout(function(){window.dispatchEvent(new Event("resize"));},640);
   });
 });
 
@@ -934,208 +772,6 @@ $$(".hshot img").forEach(function(im){
   });
   if(im.complete&&im.naturalWidth===0){var f=im.closest(".hshot");if(f)f.style.display="none";}
 });
-
-/* ══════════ AGAROSE GEL — signature visual ══════════ */
-function gelViz(ctx,api){
-  var LANES=[
-    {t:"L",bands:[10000,6000,4000,3000,2000,1500,1000,500],lad:true},
-    {t:"828",bands:[828]},
-    {t:"1553",bands:[1553]},
-    {t:"EV",bands:[6108,1478]},
-    {t:"C1",bands:[6108,2312]},
-    {t:"C2",bands:[6108,2312]}
-  ];
-  var run=0,t0=null;
-  function y(bp,top,bot){
-    var hi=Math.log10(12000),lo=Math.log10(400);
-    var m=(hi-Math.log10(bp))/(hi-lo);
-    return top+(bot-top)*Math.max(0,Math.min(1,m));
-  }
-  return{
-    enter:function(){t0=null;run=0;},
-    frame:function(t){
-      var w=api.w,h=api.h;if(!w)return;
-      if(RM)run=1;
-      else{if(t0===null)t0=t;run=Math.min((t-t0)/2400,1);}
-      var e=1-Math.pow(1-run,3);
-      ctx.clearRect(0,0,w,h);
-      var padX=12,padT=20,wellY=padT+12,botY=h-30;
-      var lw=(w-padX*2)/LANES.length;
-      /* gel slab */
-      ctx.globalAlpha=.5;ctx.fillStyle=P.wire;
-      ctx.fillRect(padX,padT,w-padX*2,h-padT-22);
-      ctx.globalAlpha=1;
-      LANES.forEach(function(L,i){
-        var cx=padX+lw*i+lw/2,bw=Math.min(lw*.62,42);
-        /* well */
-        ctx.globalAlpha=.55;ctx.fillStyle=P.ink3;
-        ctx.fillRect(cx-bw/2,wellY-8,bw,4);
-        ctx.globalAlpha=1;
-        L.bands.forEach(function(bp,j){
-          var ty=y(bp,wellY,botY);
-          var by=wellY+(ty-wellY)*e;
-          var col=L.lad?P.b:(L.t==="EV"?P.c:P.a);
-          var inten=L.lad?.5:(bp>4000?.95:.8);
-          var th=L.lad?2.6:3.4;
-          var g=ctx.createLinearGradient(0,by-th*2,0,by+th*2);
-          g.addColorStop(0,"transparent");g.addColorStop(.5,col);g.addColorStop(1,"transparent");
-          ctx.globalAlpha=inten*(.55+.45*e);
-          ctx.fillStyle=g;
-          ctx.fillRect(cx-bw/2,by-th*2,bw,th*4);
-          ctx.globalAlpha=inten*.28*e;
-          ctx.fillStyle=col;
-          ctx.fillRect(cx-bw/2-3,by-th*2.6,bw+6,th*5.2);
-          if(!L.lad&&e>.9){
-            ctx.globalAlpha=.75;ctx.fillStyle=P.ink3;
-            ctx.font="9px ui-monospace,monospace";ctx.textAlign="left";
-            ctx.fillText(bp.toLocaleString(),cx+bw/2+3,by+3);
-          }
-        });
-        ctx.globalAlpha=.85;ctx.fillStyle=P.ink3;
-        ctx.font="9px ui-monospace,monospace";ctx.textAlign="center";
-        ctx.fillText(L.t,cx,h-10);
-      });
-      ctx.globalAlpha=1;ctx.textAlign="left";
-    }
-  };
-}
-
-/* ══════════ PROTEIN BACKBONE ══════════ */
-function proteinViz(ctx,api,el){
-  var chain=[];
-  (function(){
-    var x=0,y=0,z=0,dir=0,n=150;
-    for(var i=0;i<n;i++){
-      var seg=Math.floor(i/21)%2;
-      if(seg===0){dir+=.6;x+=Math.cos(dir)*3.1;y+=1.5;z+=Math.sin(dir)*3.1;}
-      else{x+=(Math.random()-.5)*7.2;y+=(Math.random()-.32)*4.3;z+=(Math.random()-.5)*7.2;}
-      chain.push([x,y,z]);
-    }
-    var cx=0,cy=0,cz=0;
-    chain.forEach(function(p){cx+=p[0];cy+=p[1];cz+=p[2];});
-    cx/=n;cy/=n;cz/=n;
-    chain=chain.map(function(p){return[p[0]-cx,p[1]-cy,p[2]-cz];});
-  })();
-  var ry=.6,rx=-.18,drag=false,px=0,py=0;
-  el.style.touchAction="none";
-  el.addEventListener("pointerdown",function(e){drag=true;px=e.clientX;py=e.clientY;e.preventDefault();noSel(true);try{el.setPointerCapture(e.pointerId);}catch(err){}el.classList.add("drag");});
-  el.addEventListener("pointerup",function(){drag=false;noSel(false);el.classList.remove("drag");});
-  el.addEventListener("pointercancel",function(){drag=false;noSel(false);el.classList.remove("drag");});
-  el.addEventListener("pointermove",function(e){
-    if(!drag)return;
-    ry+=(e.clientX-px)*.008;rx=Math.max(-1.2,Math.min(1.2,rx+(e.clientY-py)*.006));
-    px=e.clientX;py=e.clientY;
-  });
-  return{frame:function(){
-    var w=api.w,h=api.h;if(!w)return;
-    if(!drag&&!RM)ry+=.0035;
-    ctx.clearRect(0,0,w,h);
-    var s=Math.min(w,h)/150,ox=w/2,oy=h/2;
-    var cY=Math.cos(ry),sY=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx);
-    var pr=chain.map(function(p){
-      var x=p[0]*cY-p[2]*sY,z=p[0]*sY+p[2]*cY;
-      var y=p[1]*cX-z*sX,z2=p[1]*sX+z*cX;
-      var f=260/(260+z2*1.4);
-      return[ox+x*s*f*1.3,oy+y*s*f*1.3,z2,f];
-    });
-    ctx.lineCap="round";
-    for(var i=0;i<pr.length-1;i++){
-      var a=pr[i],b=pr[i+1];
-      var d=Math.max(.12,Math.min(1,(a[2]+80)/160));
-      var seg=Math.floor(i/21)%2;
-      ctx.strokeStyle=seg===0?P.a:(i%63<21?P.c:P.b);
-      ctx.globalAlpha=.2+d*.72;
-      ctx.lineWidth=Math.max(.8,3.5*a[3]*d);
-      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-  }};
-}
-
-/* ══════════ HPLC ══════════ */
-function hplcViz(ctx,api){
-  var pk=[[.15,.4,.03],[.29,.95,.02],[.4,.28,.026],[.57,.62,.017],[.71,.2,.03],[.86,.45,.021]];
-  var p=0;
-  return{enter:function(){p=0;},frame:function(){
-    var w=api.w,h=api.h;if(!w)return;
-    p=RM?1:Math.min(p+.006,1);
-    ctx.clearRect(0,0,w,h);
-    var base=h*.84,top=h*.15;
-    ctx.globalAlpha=.4;ctx.strokeStyle=P.wire;ctx.lineWidth=1;
-    for(var g=1;g<4;g++){var gy=top+(base-top)*g/4;ctx.beginPath();ctx.moveTo(10,gy);ctx.lineTo(w-10,gy);ctx.stroke();}
-    ctx.globalAlpha=1;
-    function sig(u){var s=0;for(var i=0;i<pk.length;i++){var d=(u-pk[i][0])/pk[i][2];s+=pk[i][1]*Math.exp(-d*d/2);}return s;}
-    var lim=Math.max(2,Math.round(220*p));
-    ctx.beginPath();
-    for(var i=0;i<=lim;i++){var u=i/220,x=10+u*(w-20),yy=base-sig(u)*(base-top)*.92;i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}
-    ctx.strokeStyle=P.a;ctx.lineWidth=1.9;ctx.lineJoin="round";ctx.stroke();
-    ctx.lineTo(10+(lim/220)*(w-20),base);ctx.lineTo(10,base);ctx.closePath();
-    ctx.globalAlpha=.1;ctx.fillStyle=P.a;ctx.fill();ctx.globalAlpha=1;
-    if(p<1){
-      var hx=10+(lim/220)*(w-20);
-      ctx.beginPath();ctx.moveTo(hx,top-4);ctx.lineTo(hx,base);
-      ctx.strokeStyle=P.c;ctx.globalAlpha=.6;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
-    }
-  }};
-}
-
-/* ══════════ COMPOUND–TARGET NETWORK ══════════ */
-function netViz(ctx,api){
-  var N=[],E=[];
-  function build(){
-    N=[];E=[];
-    var w=api.w||300,h=api.h||200,hubs=3;
-    for(var i=0;i<hubs;i++)N.push({x:w*(.25+i*.25),y:h*(.35+(i%2)*.32),r:5.2,hub:true,a:Math.random()*6.3,s:.4+Math.random()*.5});
-    for(var j=0;j<18;j++)N.push({x:Math.random()*w,y:Math.random()*h,r:2.2,hub:false,a:Math.random()*6.3,s:.6+Math.random()});
-    for(var k=hubs;k<N.length;k++){
-      E.push([k,Math.floor(Math.random()*hubs)]);
-      if(Math.random()<.35)E.push([k,Math.floor(Math.random()*hubs)]);
-    }
-    E.push([0,1]);E.push([1,2]);
-  }
-  return{resize:build,frame:function(t){
-    var w=api.w,h=api.h;if(!w)return;
-    if(!N.length)build();
-    var ti=RM?0:t*.001;
-    ctx.clearRect(0,0,w,h);
-    var pos=N.map(function(n){var o=n.hub?2.4:5.4;return[n.x+Math.cos(ti*n.s+n.a)*o,n.y+Math.sin(ti*n.s*1.3+n.a)*o];});
-    ctx.lineWidth=1;ctx.strokeStyle=P.wire;ctx.globalAlpha=.4;
-    E.forEach(function(e){var a=pos[e[0]],b=pos[e[1]];if(!a||!b)return;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
-    N.forEach(function(n,i){
-      var p=pos[i];
-      ctx.globalAlpha=n.hub?.95:.55;ctx.fillStyle=n.hub?P.c:P.a;
-      ctx.beginPath();ctx.arc(p[0],p[1],n.r,0,6.2832);ctx.fill();
-      if(n.hub){ctx.globalAlpha=.12;ctx.beginPath();ctx.arc(p[0],p[1],n.r*4,0,6.2832);ctx.fill();}
-    });
-    ctx.globalAlpha=1;
-  }};
-}
-
-/* ══════════ LEAF VENATION ══════════ */
-function leafViz(ctx,api){
-  var f=0;
-  return{frame:function(){
-    var w=api.w,h=api.h;if(!w)return;
-    if(!RM)f=(f+.55)%24;
-    ctx.clearRect(0,0,w,h);
-    ctx.lineCap="round";
-    ctx.setLineDash([9,15]);ctx.lineDashOffset=-f;
-    ctx.strokeStyle=P.a;ctx.lineWidth=2.4;ctx.globalAlpha=.95;
-    ctx.beginPath();ctx.moveTo(w*.08,h*.86);ctx.quadraticCurveTo(w*.5,h*.6,w*.94,h*.15);ctx.stroke();
-    ctx.setLineDash([]);
-    for(var i=1;i<=7;i++){
-      var u=i/8,bx=w*.08+(w*.86)*u,by=h*.86-Math.pow(u,1.25)*h*.71,len=.1+Math.sin(u*3.14)*.17;
-      [1,-1].forEach(function(s){
-        ctx.globalAlpha=.28+Math.sin(u*3.14)*.42;
-        ctx.strokeStyle=s>0?P.b:P.a;ctx.lineWidth=1.5;
-        ctx.beginPath();ctx.moveTo(bx,by);
-        ctx.quadraticCurveTo(bx+s*w*len*.6,by-s*h*len*.3,bx+s*w*len,by-s*h*len*.85);
-        ctx.stroke();
-      });
-    }
-    ctx.globalAlpha=1;
-  }};
-}
 
 /* ══════════════════════════════════════════════════
    DNA ENGINE — shared 3D machinery for the double
@@ -1333,175 +969,6 @@ function dnaViz(ctx,api,el,cfg){
   }};
 }
 
-/* ══════════ 3D PLASMID — twisted circular dsDNA ══════════
-   The CAR construct as a closed circle: the duplex is wound
-   around the ring so the grooves stay visible, with a light
-   writhe out of plane. Feature arcs and the diagnostic-digest
-   cut sites ride on tracks outside and inside the tube.
-   ═════════════════════════════════════════════════════════ */
-function plasmidViz(ctx,api,el){
-  var TOT=8420;                       /* 2,312 + 6,108 bp from the diagnostic digest */
-  var Rr=62, rt=9, K=22, STEP=352;
-  var CUT=[0,2312/TOT];
-  var OUT=[
-    {a:0,b:2312/TOT,c:0,l:"2,312 bp · clone"},
-    {a:2312/TOT,b:1,c:1,l:"6,108 bp · vector"}
-  ];
-  var INN=[
-    {a:.030,b:.030+828/TOT*.92,c:2,l:"insert A · 828 bp"},
-    {a:.045+828/TOT*.92,b:.045+(828+1553)/TOT*.92,c:3,l:"insert B · 1,553 bp"}
-  ];
-  var ry=.5,rx=-.62,drag=false,px=0,py=0;
-  el.style.touchAction="none";
-  el.addEventListener("pointerdown",function(e){
-    drag=true;px=e.clientX;py=e.clientY;el.classList.add("drag");
-    e.preventDefault();noSel(true);
-    try{el.setPointerCapture(e.pointerId);}catch(err){}
-  });
-  el.addEventListener("pointerup",function(){drag=false;el.classList.remove("drag");noSel(false);});
-  el.addEventListener("pointercancel",function(){drag=false;el.classList.remove("drag");noSel(false);});
-  el.addEventListener("pointermove",function(e){
-    if(!drag)return;
-    ry+=(e.clientX-px)*.0085;
-    rx=Math.max(-1.35,Math.min(-.12,rx+(e.clientY-py)*.005));
-    px=e.clientX;py=e.clientY;
-  });
-
-  return{frame:function(){
-    var w=api.w,h=api.h;if(!w||!h)return;
-    ctx.clearRect(0,0,w,h);
-    if(!drag&&!RM)ry+=.0038;
-    var s=Math.min(w/(Rr*2.34+rt*7),h/(Rr*1.95+rt*6))*.92;
-    if(!(s>0))return;
-    var ox=w/2,oy=h/2+h*.07;   /* nudged clear of the legend */
-    var pj=projector(ry,rx,s,ox,oy,460,1);
-
-    /* ring frame: C(u) with a gentle supercoil out of plane */
-    function ring(u){
-      var cu=Math.cos(u),su=Math.sin(u);
-      return[Rr*cu,Math.sin(u*3)*rt*.55,Rr*su,cu,su];
-    }
-    function strand(u,ph,k){
-      var g=ring(u),a=k*u+ph;
-      var ca=Math.cos(a),sa=Math.sin(a);
-      return pj(g[0]+rt*ca*g[3], g[1]+rt*sa, g[2]+rt*ca*g[4]);
-    }
-    function track(u,mul){
-      var g=ring(u);
-      return pj(g[0]+rt*mul*g[3], g[1], g[2]+rt*mul*g[4]);
-    }
-
-    var i,ops=[],zmin=1e9,zmax=-1e9,A=[],B=[];
-    for(i=0;i<=STEP;i++){
-      var u=i/STEP*6.2832;
-      var a=strand(u,0,K), b=strand(u,GROOVE,K);
-      A.push(a);B.push(b);
-      if(a.z<zmin)zmin=a.z;if(a.z>zmax)zmax=a.z;
-      if(b.z<zmin)zmin=b.z;if(b.z>zmax)zmax=b.z;
-    }
-    var zr=Math.max(zmax-zmin,1);
-    function dep(z){return 1-(z-zmin)/zr;}
-    for(i=0;i<STEP;i++){
-      ops.push({z:(A[i].z+A[i+1].z)*.5,k:0,a:A[i],b:A[i+1],c:0});
-      ops.push({z:(B[i].z+B[i+1].z)*.5,k:0,a:B[i],b:B[i+1],c:1});
-      if(i%2===0)ops.push({z:(A[i].z+B[i].z)*.5,k:1,a:A[i],b:B[i],s:(i>>1)&3});
-    }
-    /* feature arcs */
-    function arcOps(list,mul,thick){
-      list.forEach(function(F){
-        var n=Math.max(3,Math.round((F.b-F.a)*STEP));
-        var prev=null;
-        for(var j=0;j<=n;j++){
-          var u=(F.a+(F.b-F.a)*j/n)*6.2832;
-          var p=track(u,mul);
-          if(prev)ops.push({z:(prev.z+p.z)*.5,k:2,a:prev,b:p,c:F.c,t:thick});
-          prev=p;
-        }
-      });
-    }
-    arcOps(OUT,2.9,3.1);
-    arcOps(INN,-2.4,2.2);
-    /* cut sites */
-    CUT.forEach(function(cu){
-      var u=cu*6.2832;
-      ops.push({z:track(u,0).z-2,k:4,a:track(u,-3.4),b:track(u,4.2)});
-    });
-
-    ops.sort(function(m,n){return n.z-m.z;});
-    ctx.lineCap="round";
-    var bw=Math.max(.9,s*1.05);
-
-    for(i=0;i<ops.length;i++){
-      var o=ops[i],dd=dep(o.z),al=.15+dd*dd*.85;
-      if(o.k===0){
-        ctx.globalAlpha=al*.9;
-        ctx.strokeStyle=o.c?P.strand2:P.strand1;
-        ctx.lineWidth=bw*o.a.f*(.5+dd*.8);
-        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
-      }else if(o.k===1){
-        ctx.globalAlpha=al*.6;
-        ctx.strokeStyle=P.base[o.s];
-        ctx.lineWidth=Math.max(.7,bw*.62*o.a.f);
-        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
-      }else if(o.k===2){
-        ctx.globalAlpha=Math.min(1,al*1.15);
-        ctx.strokeStyle=P.base[o.c];
-        ctx.lineWidth=Math.max(2,o.t*s*.95*o.a.f);
-        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
-      }else if(o.k===3){
-        if(dd<.34)continue;
-        ctx.globalAlpha=Math.min(1,(dd-.34)*2.4);
-        ctx.fillStyle=P.base[o.c];
-        ctx.font="9px ui-monospace,SFMono-Regular,Menlo,monospace";
-        ctx.textAlign=o.p.x<ox?"right":"left";
-        ctx.textBaseline="middle";
-        ctx.fillText(o.l,o.p.x+(o.p.x<ox?-3:3),o.p.y);
-      }else{
-        ctx.globalAlpha=al*.8;
-        ctx.strokeStyle=P.c;
-        ctx.setLineDash([2,2.6]);
-        ctx.lineWidth=Math.max(.9,s*.5);
-        ctx.beginPath();ctx.moveTo(o.a.x,o.a.y);ctx.lineTo(o.b.x,o.b.y);ctx.stroke();
-        ctx.setLineDash([]);
-      }
-    }
-    /* legend */
-    ctx.font="9px ui-monospace,SFMono-Regular,Menlo,monospace";
-    ctx.textAlign="left";ctx.textBaseline="middle";
-    for(i=0;i<OUT.length+INN.length;i++){
-      var F=i<OUT.length?OUT[i]:INN[i-OUT.length],ly=13+i*13;
-      ctx.globalAlpha=.95;ctx.fillStyle=P.base[F.c];
-      ctx.fillRect(11,ly-1.5,9,3);
-      ctx.globalAlpha=.72;ctx.fillStyle=P.ink3;
-      ctx.fillText(F.l,24,ly);
-    }
-    /* hub label */
-    ctx.globalAlpha=.92;ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillStyle=P.ink;
-    ctx.font="600 15px Inter,system-ui,sans-serif";
-    ctx.fillText("8,420 bp",ox,oy-6);
-    ctx.fillStyle=P.ink3;
-    ctx.font="9px ui-monospace,SFMono-Regular,Menlo,monospace";
-    ctx.fillText("CAR CONSTRUCT",ox,oy+9);
-    ctx.globalAlpha=1;ctx.textAlign="left";ctx.textBaseline="alphabetic";
-  }};
-}
-
-$$("[data-viz]").forEach(function(c){
-  var k=c.getAttribute("data-viz");
-  if(k==="nanobody"||k==="helix"||k==="plasmid")c.classList.add("grab");
-  mount(c,function(ctx,api,el){
-    if(k==="gel")return gelViz(ctx,api);
-    if(k==="helix")return dnaViz(ctx,api,el,{bp:17,R:26,rise:8.6,seed:1553,over:1,wfit:3.5,zx:1.3,roll:.36,spin:.0044,rx:-.2,letters:true,flip:8});
-    if(k==="plasmid")return plasmidViz(ctx,api,el);
-    if(k==="nanobody")return proteinViz(ctx,api,el);
-    if(k==="hplc")return hplcViz(ctx,api);
-    if(k==="network")return netViz(ctx,api);
-    return leafViz(ctx,api);
-  });
-});
-
-/* ══════════ SKILL + INTEREST GRAPHS ══════════ */
 /* ══════════ HERO HELIX ══════════ */
 (function(){
   var c=$("#helix");if(!c)return;
